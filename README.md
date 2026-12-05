@@ -2,7 +2,9 @@
 
 Ueberwacht eine Liste von Produkten taeglich auf neue Schwachstellen in der
 [NIST NVD](https://nvd.nist.gov)-Datenbank und zeigt die Aenderungen als
-statische Landingpage (`html/index.html`).
+statische Landingpage.
+
+**Live:** [dneuhaus76.github.io/NIST-NVD-Tracker](https://dneuhaus76.github.io/NIST-NVD-Tracker/)
 
 ## Anwendung
 
@@ -68,27 +70,14 @@ python3 -m pytest tests/ -v    # Unit-Tests (nur Entwicklung, nicht im Workflow)
 Alle Pfade kommen aus `src/config.py` (Single Source of Truth). Details zur
 Architektur: `AGENTS.md`.
 
-## Landingpage auf GitHub Pages zeigen
+## Landingpage auf GitHub Pages
 
-`html/index.html` ist eine reine, statische Seite ohne JavaScript-Abhaengigkeit.
-Sie laesst sich direkt mit **GitHub Pages** veroeffentlichen. Zwei Wege:
+Die Landingpage ist live: **[dneuhaus76.github.io/NIST-NVD-Tracker](https://dneuhaus76.github.io/NIST-NVD-Tracker/)**
 
-1. **Branch-Deployment (empfohlen):** Repo -> Settings -> Pages ->
-   Source: *Deploy from a branch*, Branch `gh-pages`, Ordner `/ (root)`.
-   Dafuer muss `html/` aus `.gitignore` entfernt und der Inhalt nach
-   `gh-pages` gepusht werden, z.B. per GitHub Action nach jedem Tracker-Lauf:
+Deployment laeuft automatisch: bei jedem Push nach `main` rendert die Action
+`.github/workflows/pages.yml` die Seite aus den committeten Tabellen und
+deployt sie zu GitHub Pages (Source: *GitHub Actions*, einmalig in den Repo-
+Settings aktiviert).
 
-   ```yaml
-   - name: Deploy landing page
-     uses: peaceiris/actions-gh-pages@v4
-     with:
-       github_token: ${{ secrets.GITHUB_TOKEN }}
-       publish_dir: html/
-   ```
-
-2. **Actions-Artefakt (ohne Pages):** Der Workflow laedt `output/table.*`
-   bereits als Artefakt hoch; fuer die Seite selbst waere ein eigener
-   `upload-artifact`-Schritt fuer `html/` noetig. Artefakte sind aber nur
-   fuer eingeloggte Repo-Besucher sichtbar - Pages ist die bessere Wahl.
-
-Hinweis: Die Seite enthaelt nur oeffentliche CVE-Daten, keine Secrets.
+`html/index.html` ist reine statische HTML-Datei ohne JavaScript-Abhaengigkeit
+- laesst sich auch lokal oeffnen oder auf jeden anderen Static Host stellen.
