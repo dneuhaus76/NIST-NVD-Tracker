@@ -1,16 +1,18 @@
 # NVD Tracker
 
-Ueberwacht eine Liste von Produkten taeglich auf neue Schwachstellen in der
-[NIST NVD](https://nvd.nist.gov)-Datenbank und zeigt die Aenderungen als
-statische Landingpage.
+Watches a list of products daily for new vulnerabilities in the
+[NIST NVD](https://nvd.nist.gov) database and shows the changes as a
+static landing page.
 
 **Live:** [dneuhaus76.github.io/NIST-NVD-Tracker](https://dneuhaus76.github.io/NIST-NVD-Tracker/)
 
-## Anwendung
+![delta](_assets/delta.jpg)
 
-### 1. Produkte eintragen
+## Usage
 
-Die Beobachtungsliste liegt in `products.csv` (Projektroot):
+### 1. Add products
+
+The watch list lives in `products.csv` (project root):
 
 ```csv
 vendor,product,version
@@ -19,65 +21,65 @@ notepad-plus-plus,notepad++,8.8.9
 oracle,jdk,17.0.18
 ```
 
-- `vendor`/`product`: Werte wie in NVD-CPE-Namen (klein geschrieben).
-- `version`: die installierte Version; das Tool prueft, welche CVEs per
-  Versionsbereich darauf zutreffen.
+- `vendor`/`product`: values as used in NVD CPE names (lowercase).
+- `version`: the installed version; the tool checks which CVEs apply to it
+  via version ranges.
 
-### 2. Lauf starten
+### 2. Start a run
 
 ```bash
-python3 src/tracker.py run                  # inkrementell (nutzt Cache in data/)
-python3 src/tracker.py run --full-rebuild   # alle Feeds neu laden (~1-2 min)
-python3 src/tracker.py no-fetch             # nur Diff + Render aus vorhandenen Tabellen
+python3 src/tracker.py run                  # incremental (uses cache in data/)
+python3 src/tracker.py run --full-rebuild   # reload all feeds (~1-2 min)
+python3 src/tracker.py no-fetch             # diff + render only, from existing tables
 ```
 
-Danach: `html/index.html` ist die Landingpage, `output/table.diff` zeigt
-neu hinzugekommene und entfernte CVEs. Jede Aenderung wird automatisch als
-Git-Commit in `output/` festgehalten (Historie per `git log`).
+Afterwards: `html/index.html` is the landing page, and `output/table.diff`
+shows newly added and removed CVEs. Every change is automatically recorded
+as a Git commit in `output/` (history via `git log`).
 
-### 3. CVE ignorieren (Approve)
+### 3. Ignore a CVE (approve)
 
 ```bash
 python3 src/tracker.py approve CVE-2019-11634
 ```
 
-Ignorierte CVEs landen in `output/approvals.json` und tauchen nicht mehr als
-"Aenderungen" auf.
+Ignored CVEs are stored in `output/approvals.json` and no longer appear as
+"changes".
 
-### 4. Web-Suche (optional)
+### 4. Web search (optional)
 
 ```bash
-python3 src/web.py [port]    # Default 8765
+python3 src/web.py [port]    # default 8765
 ```
 
-Sucht in der lokalen DB nach CVE, Produkt (`vendor,product` oder
-`vendor/product`), Beschreibung oder CPE-Name.
+Searches the local DB by CVE, product (`vendor,product` or `vendor/product`),
+description, or CPE name.
 
-### 5. Historische Ansicht
+### 5. Historical view
 
 ```bash
 python3 src/render.py --at <git-hash>
 ```
 
-Rendert die Tabelle, wie sie zum Zeitpunkt eines frueheren Commits war.
+Renders the table as it looked at the time of an earlier commit.
 
-## Entwicklung
+## Development
 
 ```bash
-python3 -m pytest tests/ -v    # Unit-Tests (nur Entwicklung, nicht im Workflow)
+python3 -m pytest tests/ -v    # unit tests (development only, not in the workflow)
 ```
 
-Alle Pfade kommen aus `src/config.py` (Single Source of Truth). Details zur
-Architektur: `AGENTS.md`.
+All paths come from `src/config.py` (single source of truth). Architecture
+details: see `AGENTS.md`.
 
-## Landingpage auf GitHub Pages
+## Landing page on GitHub Pages
 
-Die Landingpage ist live: **[dneuhaus76.github.io/NIST-NVD-Tracker](https://dneuhaus76.github.io/NIST-NVD-Tracker/)**
+The landing page is live: **[dneuhaus76.github.io/NIST-NVD-Tracker](https://dneuhaus76.github.io/NIST-NVD-Tracker/)**
 
-Deployment laeuft automatisch: bei jedem Push nach `main` rendert die Action
-`.github/workflows/pages.yml` die Seite aus den committeten Tabellen und
-deployt sie zu GitHub Pages (Source: *GitHub Actions*, einmalig in den Repo-
-Settings aktiviert).
+Deployment runs automatically: on every push to `main`, the action
+`.github/workflows/pages.yml` renders the page from the committed tables and
+deploys it to GitHub Pages (source: *GitHub Actions*, enabled once in the repo
+settings).
 
-`html/index.html` ist reine statische HTML-Datei ohne JavaScript-Abhaengigkeit
-- laesst sich auch lokal oeffnen oder auf jeden anderen Static Host stellen.
+`html/index.html` is pure static HTML with no JavaScript dependency - it can
+also be opened locally or hosted on any other static host.
