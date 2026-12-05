@@ -1,0 +1,56 @@
+# Scheduled NVD run: full rebuild from feeds, match products, commit diff.
+# The runner has no persistent state, so every run rebuilds data/index.db
+# from the yearly + daily feeds (~2 min). No cache needed.
+name: NVD Tracker Run
+
+on:
+  schedule:
+    # Mon and Thu 05:17 UTC (avoid top of hour: NVD feed updates land around then)
+    - cron: "17 5 * * 1,4"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nvd-tracker-run
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run tracker (full rebuild)
+        env:
+          NVD_FULL_REBUILD: "1"
+        run: python src/tracker.py run --full-rebuild
+
+      - name: Push table changes
+        run: |
+          git config user.name "NVD-Tracker"
+          git config user.email "nvd-tracker@users.noreply.github.com"
+          # Local commits exist in the runner only. Push them back to the repo.
+          git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push origin HEAD:main || echo "Nothing to push"
+
+      - name: Upload diff summary
+        if: always()
+        run: |
+          echo "## Diff result" >> "$GITHUB_STEP_SUMMARY"
+          cat table.diff >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tables
+          path: |
+            table.current
+            table.previous
+            table.diff

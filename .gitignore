@@ -1,0 +1,16 @@
+# Data: only index.db and transient .gz are ignored. .meta files are tracked.
+data/index.db
+data/*.gz
+data/web.log
+
+# Build artifacts
+__pycache__/
+*.pyc
+.venv/
+
+# Render output: html/index.html is deployed to GitHub Pages by pages.yml.
+# It is reproducible via `render.py --at <hash>`; not tracked in git here.
+html/
+
+# Runtime artifacts
+*.lock

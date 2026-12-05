@@ -1,0 +1,54 @@
+# Publish the landing page (html/index.html) to GitHub Pages.
+# Runs after every push to main: render from the committed tables, then deploy.
+name: Deploy Landing Page
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'tests/**'
+      - '_arch/**'
+      - 'README.md'
+      - 'AGENTS.md'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # The workflow run (run-tracker.yml) commits table.* to main and
+      # pushes; this job renders the page from those committed tables.
+      - name: Render landing page
+        run: python3 src/render.py --out html/index.html
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: html/
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

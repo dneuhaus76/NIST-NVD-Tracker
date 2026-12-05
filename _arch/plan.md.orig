@@ -1,0 +1,9 @@
+Ziel: Ich brauche eine app die nist nvd prüft. Name: 'NIST-NVD-Tracker'
+
++ input eine Liste: [Vendor,Product,Version]
++ output eine Tabelle
+
+Workflow: Holt die Infos und speichert sie in eine 'table.current'. Liest bei jedem Run den Stand der 'table.previous' vergleicht mit 'table.current', erzeugt daraus eine 'table.diff'. 
+Man sollte eine Möglichkeit haben pro Eintrag auf (table.current) ein approved Feld zu bestätigen, damit dieses für die App-Version nicht mehr auf der diff erscheint.
+
+Umsetzung: git, vor jedem run wird table.current auf table.previous verschoben (nur wenn erfolgreich heruntergeladen und plausibler content drin ist).
