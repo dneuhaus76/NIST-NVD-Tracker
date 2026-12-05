@@ -54,3 +54,29 @@ jobs:
             table.current
             table.previous
             table.diff
+  # Telegram notification after the run
+  notify:
+    needs: [run]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Telegram Status
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ vars.TG_CHAT_ID }}
+          RESULT: ${{ needs.run.result }}
+        run: |
+          case "${RESULT}" in
+            success) ICON="✅"; TEXT="SUCCESS" ;;
+            failure) ICON="❌"; TEXT="FAILED" ;;
+            cancelled) ICON="⚠️"; TEXT="CANCELLED" ;;
+            *) ICON="⚪"; TEXT="UNKNOWN" ;;
+          esac
+
+          MESSAGE=$(printf '%s *NVD Tracker:* %s\n*Workflow: NIST-NVD-Tracker*\n*User:* %s' \
+            "${ICON}" "${TEXT}" "${{ github.actor }}")
+
+          curl -s -f --retry 3 --retry-delay 2 --retry-all-errors -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TG_CHAT_ID}" \
+            --data-urlencode "text=${MESSAGE}" \
+            -d "parse_mode=Markdown"
