@@ -135,6 +135,51 @@
     "description": "7-Zip XZ Decompression Heap-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of 7-Zip. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.\n\nThe specific flaw exists within the processing of XZ chunked data. Crafted XZ-compressed data can trigger an overflow of a heap-based buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-30169."
   },
   {
+    "cve_id": "CVE-2019-11634",
+    "vendor": "citrix",
+    "product": "workspace",
+    "version": "26.7.1",
+    "severity": "CRITICAL",
+    "cvss_score": 9.8,
+    "description": "Citrix Workspace App before 1904 for Windows has Incorrect Access Control."
+  },
+  {
+    "cve_id": "CVE-2021-22907",
+    "vendor": "citrix",
+    "product": "workspace",
+    "version": "26.7.1",
+    "severity": "HIGH",
+    "cvss_score": 7.8,
+    "description": "An improper access control vulnerability exists in Citrix Workspace App for Windows potentially allows privilege escalation in CR versions prior to 2105 and 1912 LTSR prior to CU4."
+  },
+  {
+    "cve_id": "CVE-2023-24484",
+    "vendor": "citrix",
+    "product": "workspace",
+    "version": "26.7.1",
+    "severity": "MEDIUM",
+    "cvss_score": 5.5,
+    "description": "A malicious user can cause log files to be written to a directory that they do not have permission to write to."
+  },
+  {
+    "cve_id": "CVE-2023-24485",
+    "vendor": "citrix",
+    "product": "workspace",
+    "version": "26.7.1",
+    "severity": "HIGH",
+    "cvss_score": 7.8,
+    "description": "Vulnerabilities have been identified that, collectively, allow a standard Windows user to perform operations as SYSTEM on the computer running Citrix Workspace app."
+  },
+  {
+    "cve_id": "CVE-2023-24486",
+    "vendor": "citrix",
+    "product": "workspace",
+    "version": "26.7.1",
+    "severity": "MEDIUM",
+    "cvss_score": 5.5,
+    "description": "A vulnerability has been identified in Citrix Workspace app for Linux that, if exploited, may result in a malicious local user being able to gain access to the Citrix Virtual Apps and Desktops session of another user who is using the same computer from which the ICA session is launched."
+  },
+  {
     "cve_id": "CVE-2024-6148",
     "vendor": "citrix",
     "product": "workspace",

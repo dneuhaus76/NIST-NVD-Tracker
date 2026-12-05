@@ -1,49 +1,778 @@
 {
   "added": [
     {
-      "cve_id": "CVE-2019-11634",
-      "vendor": "citrix",
-      "product": "workspace",
-      "version": "26.7.1",
+      "cve_id": "CVE-2023-38560",
+      "vendor": "artifex",
+      "product": "ghostscript",
+      "version": "10.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "description": "An integer overflow flaw was found in pcl/pl/plfont.c:418 in pl_glyph_name in ghostscript. This issue may allow a local attacker to cause a denial of service via transforming a crafted PCL file to PDF format."
+    },
+    {
+      "cve_id": "CVE-2025-8672",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 4.8,
+      "description": "MacOS version of GIMP bundles a Python interpreter that inherits the Transparency, Consent, and Control (TCC) permissions\ngranted by the user to the main application bundle. An attacker with local user access can\ninvoke this interpreter with arbitrary commands or scripts, leveraging the\napplication's previously granted TCC permissions to access user's files in privacy-protected folders without triggering user prompts. Accessing other resources beyond previously granted TCC permissions will prompt the user for approval in the name of GIMP, potentially disguising attacker's malicious intent.\n\nThis issue has been fixed in 3.1.4.2 version of GIMP."
+    },
+    {
+      "cve_id": "CVE-2026-40915",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "description": "A flaw was found in GIMP. A remote attacker could exploit an integer overflow vulnerability in the FITS image loader by providing a specially crafted FITS file. This integer overflow leads to a zero-byte memory allocation, which is then subjected to a heap buffer overflow when processing pixel data. Successful exploitation could result in a denial of service (DoS) or potentially arbitrary code execution."
+    },
+    {
+      "cve_id": "CVE-2026-40916",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 5.0,
+      "description": "A flaw was found in GIMP. A stack buffer overflow vulnerability in the TIM image loader's 4BPP decoding path allows a local user to cause a Denial of Service (DoS). By opening a specially crafted TIM image file, the application crashes due to an unconditional overflow when writing to a variable-length array."
+    },
+    {
+      "cve_id": "CVE-2026-40917",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 5.0,
+      "description": "A flaw was found in GIMP. This vulnerability, a heap buffer over-read in the `icns_slurp()` function, occurs when processing specially crafted ICNS image files. An attacker could provide a malicious ICNS file, potentially leading to application crashes or information disclosure on systems that process such files."
+    },
+    {
+      "cve_id": "CVE-2026-40918",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "description": "A flaw was found in GIMP. Processing a specially crafted PVR image file with large dimensions can lead to a denial of service (DoS). This occurs due to a stack-based buffer overflow and an out-of-bounds read in the PVR image loader, causing the application to crash. Systems that process untrusted PVR image files are affected."
+    },
+    {
+      "cve_id": "CVE-2026-40919",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 6.1,
+      "description": "A flaw was found in GIMP. This vulnerability, a buffer overflow in the `file-seattle-filmworks` plugin, can be exploited when a user opens a specially crafted Seattle Filmworks file. A remote attacker could leverage this to cause a denial of service (DoS), leading to the plugin crashing and potentially impacting the stability of the GIMP application."
+    },
+    {
+      "cve_id": "CVE-2026-6384",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.8.0",
+      "severity": "HIGH",
+      "cvss_score": 7.3,
+      "description": "A flaw was found in gimp. This buffer overflow vulnerability in the GIF image loading component's `ReadJeffsImage` function allows an attacker to write beyond an allocated buffer by processing a specially crafted GIF file. This can lead to a denial of service or potentially arbitrary code execution."
+    },
+    {
+      "cve_id": "CVE-2026-6695",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "description": "A flaw was found in GIMP. A remote attacker could exploit this by tricking a user into opening a specially crafted PAA (Paint Shop Pro Array) image file. This vulnerability, a heap-based out-of-bounds write in the decode_lzss() function of the PAA file format plugin, allows data to be written beyond the intended memory buffer. This could lead to heap metadata corruption and potentially enable the attacker to execute arbitrary code on the affected system."
+    },
+    {
+      "cve_id": "CVE-2026-78475",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 6.1,
+      "description": "A flaw was found in the file-pix (ESM) plugin in GIMP. When processing a specially crafted PIX image file, the plugin allocates a Variable-Length Array (VLA) on the stack without proper bounds checking, causing an unbounded stack allocation followed by a 21-byte stack over-read. This can result in a denial of service due to stack exhaustion and a limited information disclosure of stack memory contents into an intermediate file."
+    },
+    {
+      "cve_id": "CVE-2007-4463",
+      "vendor": "ghisler",
+      "product": "total_commander",
+      "version": "11.58.1",
+      "severity": "N/A",
+      "cvss_score": 5.0,
+      "description": "The Fileinfo 2.0.9 plugin for Total Commander allows user-assisted remote attackers to cause a denial of service (unhandled exception) via an invalid RVA address function pointer in (1) an IMAGE_THUNK_DATA structure, involving the (a) OriginalFirstThunk and (b) FirstThunk IMAGE_IMPORT_DESCRIPTOR fields, or (2) the AddressOfNames IMAGE_EXPORT_DIRECTORY field in a PE file."
+    },
+    {
+      "cve_id": "CVE-2007-4464",
+      "vendor": "ghisler",
+      "product": "total_commander",
+      "version": "11.58.1",
+      "severity": "N/A",
+      "cvss_score": 4.3,
+      "description": "CRLF injection vulnerability in the Fileinfo 2.0.9 plugin for Total Commander allows user-assisted remote attackers to spoof the information in the Image File Header tab via strings with CRLF sequences in the IMAGE_EXPORT_DIRECTORY array in a PE file, which could complicate forensics investigations."
+    },
+    {
+      "cve_id": "CVE-2003-1492",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 5.0,
+      "description": "Netscape Navigator 7.0.2 and Mozilla allows remote attackers to access cookie information in a different domain via an HTTP request for a domain with an extra . (dot) at the end."
+    },
+    {
+      "cve_id": "CVE-2007-1970",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 5.0,
+      "description": "Mozilla Firefox does not warn the user about HTTP elements on an HTTPS page when the HTTP elements are dynamically created by a delayed document.write, which allows remote attackers to supply unauthenticated content and conduct phishing attacks."
+    },
+    {
+      "cve_id": "CVE-2007-2176",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 10.0,
+      "description": "Unspecified vulnerability in Mozilla Firefox allows remote attackers to execute arbitrary code via unspecified vectors involving Javascript errors.  NOTE: this might be the same issue as CVE-2007-2175."
+    },
+    {
+      "cve_id": "CVE-2007-3670",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 4.3,
+      "description": "Argument injection vulnerability in Microsoft Internet Explorer, when running on systems with Firefox installed and certain URIs registered, allows remote attackers to conduct cross-browser scripting attacks and execute arbitrary commands via shell metacharacters in a (1) FirefoxURL or (2) FirefoxHTML URI, which are inserted into the command line that is created when invoking firefox.exe.  NOTE: it has been debated as to whether the issue is in Internet Explorer or Firefox. As of 20070711, it is CVE's opinion that IE appears to be failing to properly delimit the URL argument when invoking Firefox, and this issue could arise with other protocol handlers in IE as well. However, Mozilla has stated that it will address the issue with a \"defense in depth\" fix that will \"prevent IE from sending Firefox malicious data.\""
+    },
+    {
+      "cve_id": "CVE-2007-3827",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 5.0,
+      "description": "Mozilla Firefox allows for cookies to be set with a null domain (aka \"domainless cookies\"), which allows remote attackers to pass information between arbitrary domains and track user activity, as demonstrated by the domain attribute in the document.cookie variable in a javascript: window."
+    },
+    {
+      "cve_id": "CVE-2007-4013",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 9.3,
+      "description": "Multiple unspecified vulnerabilities in (1) Net6Helper.DLL (aka Net6Launcher Class) 4.5.2 and earlier, (2) npCtxCAO.dll (aka Citrix Endpoint Analysis Client) in a Firefox plugin directory, and (3) a second npCtxCAO.dll (aka CCAOControl Object) before 4.5.0.0 in Citrix Access Gateway Standard Edition before 4.5.5 and Advanced Edition before 4.5 HF1 have unknown impact and attack vectors, possibly related to buffer overflows.  NOTE: vector 3 might overlap CVE-2007-3679."
+    },
+    {
+      "cve_id": "CVE-2007-6715",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 4.3,
+      "description": "Mozilla Firefox allows remote attackers to cause a denial of service (crash) via crafted image, as demonstrated by the zzuf lol-firefox.gif test case."
+    },
+    {
+      "cve_id": "CVE-2007-5967",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "description": "A flaw in Mozilla's embedded certificate code might allow web sites to install root certificates on devices without user approval."
+    },
+    {
+      "cve_id": "CVE-2008-4059",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 7.5,
+      "description": "The XPConnect component in Mozilla Firefox before 2.0.0.17 allows remote attackers to \"pollute XPCNativeWrappers\" and execute arbitrary code with chrome privileges via vectors related to a SCRIPT element."
+    },
+    {
+      "cve_id": "CVE-2009-1597",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 9.3,
+      "description": "Mozilla Firefox executes DOM calls in response to a javascript: URI in the target attribute of a submit element within a form contained in an inline PDF file, which might allow remote attackers to bypass intended Adobe Acrobat JavaScript restrictions on accessing the document object, as demonstrated by a web site that permits PDF uploads by untrusted users, and therefore has a shared document.domain between the web site and this javascript: URI.  NOTE: the researcher reports that Adobe's position is \"a PDF file is active content.\""
+    },
+    {
+      "cve_id": "CVE-2009-2469",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 10.0,
+      "description": "Mozilla Firefox before 3.0.12 does not properly handle an SVG element that has a property with a watch function and an __defineSetter__ function, which allows remote attackers to cause a denial of service (memory corruption and application crash) or possibly execute arbitrary code via a crafted document, related to a certain pointer misinterpretation."
+    },
+    {
+      "cve_id": "CVE-2009-4102",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 9.3,
+      "description": "Sage 1.4.3 and earlier extension for Firefox performs certain operations with chrome privileges, which allows remote attackers to execute arbitrary commands and perform cross-domain scripting attacks via the description tag of an RSS feed."
+    },
+    {
+      "cve_id": "CVE-2009-4129",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 5.8,
+      "description": "Race condition in Mozilla Firefox allows remote attackers to produce a JavaScript message with a spoofed domain association by writing the message in between the document request and document load for a web page in a different domain."
+    },
+    {
+      "cve_id": "CVE-2009-4130",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 5.8,
+      "description": "Visual truncation vulnerability in the MakeScriptDialogTitle function in nsGlobalWindow.cpp in Mozilla Firefox allows remote attackers to spoof the origin domain name of a script via a long name."
+    },
+    {
+      "cve_id": "CVE-2009-4630",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 5.0,
+      "description": "Mozilla Necko, as used in Firefox, SeaMonkey, and other applications, performs DNS prefetching of domain names contained in links within local HTML documents, which makes it easier for remote attackers to determine the network location of the application's user by logging DNS requests.  NOTE: the vendor disputes the significance of this issue, stating \"I don't think we necessarily need to worry about that case.\""
+    },
+    {
+      "cve_id": "CVE-2011-0064",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 6.8,
+      "description": "The hb_buffer_ensure function in hb-buffer.c in HarfBuzz, as used in Pango 1.28.3, Firefox, and other products, does not verify that memory reallocations succeed, which allows remote attackers to cause a denial of service (NULL pointer dereference and application crash) or possibly execute arbitrary code via crafted OpenType font data that triggers use of an incorrect index."
+    },
+    {
+      "cve_id": "CVE-2011-3389",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 4.3,
+      "description": "The SSL protocol, as used in certain configurations in Microsoft Windows and Microsoft Internet Explorer, Mozilla Firefox, Google Chrome, Opera, and other products, encrypts data by using CBC mode with chained initialization vectors, which allows man-in-the-middle attackers to obtain plaintext HTTP headers via a blockwise chosen-boundary attack (BCBA) on an HTTPS session, in conjunction with JavaScript code that uses (1) the HTML5 WebSocket API, (2) the Java URLConnection API, or (3) the Silverlight WebClient API, aka a \"BEAST\" attack."
+    },
+    {
+      "cve_id": "CVE-2012-4929",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 2.6,
+      "description": "The TLS protocol 1.2 and earlier, as used in Mozilla Firefox, Google Chrome, Qt, and other products, can encrypt compressed data without properly obfuscating the length of the unencrypted data, which allows man-in-the-middle attackers to obtain plaintext HTTP headers by observing length differences during a series of guesses in which a string in an HTTP request potentially matches an unknown string in an HTTP header, aka a \"CRIME\" attack."
+    },
+    {
+      "cve_id": "CVE-2012-4930",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 2.6,
+      "description": "The SPDY protocol 3 and earlier, as used in Mozilla Firefox, Google Chrome, and other products, can perform TLS encryption of compressed data without properly obfuscating the length of the unencrypted data, which allows man-in-the-middle attackers to obtain plaintext HTTP headers by observing length differences during a series of guesses in which a string in an HTTP request potentially matches an unknown string in an HTTP header, aka a \"CRIME\" attack."
+    },
+    {
+      "cve_id": "CVE-2014-6492",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "N/A",
+      "cvss_score": 7.6,
+      "description": "Unspecified vulnerability in Oracle Java SE 6u81, 7u67, and 8u20, when running on Firefox, allows remote attackers to affect confidentiality, integrity, and availability via unknown vectors related to Deployment."
+    },
+    {
+      "cve_id": "CVE-2015-4000",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "LOW",
+      "cvss_score": 3.7,
+      "description": "The TLS protocol 1.2 and earlier, when a DHE_EXPORT ciphersuite is enabled on a server but not on a client, does not properly convey a DHE_EXPORT choice, which allows man-in-the-middle attackers to conduct cipher-downgrade attacks by rewriting a ClientHello with DHE replaced by DHE_EXPORT and then rewriting a ServerHello with DHE_EXPORT replaced by DHE, aka the \"Logjam\" issue."
+    },
+    {
+      "cve_id": "CVE-2016-7152",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 5.3,
+      "description": "The HTTPS protocol does not consider the role of the TCP congestion window in providing information about content length, which makes it easier for remote attackers to obtain cleartext data by leveraging a web-browser configuration in which third-party cookies are sent, aka a \"HEIST\" attack."
+    },
+    {
+      "cve_id": "CVE-2016-7153",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 5.3,
+      "description": "The HTTP/2 protocol does not consider the role of the TCP congestion window in providing information about content length, which makes it easier for remote attackers to obtain cleartext data by leveraging a web-browser configuration in which third-party cookies are sent, aka a \"HEIST\" attack."
+    },
+    {
+      "cve_id": "CVE-2018-10229",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 4.8,
+      "description": "A hardware vulnerability in GPU memory modules allows attackers to accelerate micro-architectural attacks through the use of the JavaScript WebGL API."
+    },
+    {
+      "cve_id": "CVE-2018-8024",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 5.4,
+      "description": "In Apache Spark 2.1.0 to 2.1.2, 2.2.0 to 2.2.1, and 2.3.0, it's possible for a malicious user to construct a URL pointing to a Spark cluster's UI's job and stage info pages, and if a user can be tricked into accessing the URL, can be used to cause script to execute and expose information from the user's view of the Spark UI. While some browsers like recent versions of Chrome and Safari are able to block this type of attack, current versions of Firefox (and possibly others) do not."
+    },
+    {
+      "cve_id": "CVE-2019-7317",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 5.3,
+      "description": "png_image_free in png.c in libpng 1.6.x before 1.6.37 has a use-after-free because png_image_free_function is called under png_safe_execute."
+    },
+    {
+      "cve_id": "CVE-2022-4066",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "LOW",
+      "cvss_score": 3.5,
+      "description": "A vulnerability was found in davidmoreno onion. It has been rated as problematic. Affected by this issue is the function onion_response_flush of the file src/onion/response.c of the component Log Handler. The manipulation leads to allocation of resources. The name of the patch is de8ea938342b36c28024fd8393ebc27b8442a161. It is recommended to apply a patch to fix this issue. The identifier of this vulnerability is VDB-214028."
+    },
+    {
+      "cve_id": "CVE-2026-74937",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "description": "Use-after-free in the JavaScript: GC component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1, Thunderbird 154, and Thunderbird 153.1."
+    },
+    {
+      "cve_id": "CVE-2026-74938",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.1,
+      "description": "Mitigation bypass in the JavaScript: GC component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1, Thunderbird 154, and Thunderbird 153.1."
+    },
+    {
+      "cve_id": "CVE-2026-74940",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
       "severity": "CRITICAL",
       "cvss_score": 9.8,
-      "description": "Citrix Workspace App before 1904 for Windows has Incorrect Access Control."
+      "description": "Use-after-free in the Graphics: Text component. This vulnerability was fixed in Firefox 154, Firefox ESR 115.39, Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1."
     },
     {
-      "cve_id": "CVE-2021-22907",
-      "vendor": "citrix",
-      "product": "workspace",
-      "version": "26.7.1",
+      "cve_id": "CVE-2026-74947",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
       "severity": "HIGH",
-      "cvss_score": 7.8,
-      "description": "An improper access control vulnerability exists in Citrix Workspace App for Windows potentially allows privilege escalation in CR versions prior to 2105 and 1912 LTSR prior to CU4."
+      "cvss_score": 8.8,
+      "description": "Privilege escalation due to invalid pointer in the Graphics component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1, Thunderbird 154, and Thunderbird 153.1."
     },
     {
-      "cve_id": "CVE-2023-24484",
-      "vendor": "citrix",
-      "product": "workspace",
-      "version": "26.7.1",
-      "severity": "MEDIUM",
-      "cvss_score": 5.5,
-      "description": "A malicious user can cause log files to be written to a directory that they do not have permission to write to."
-    },
-    {
-      "cve_id": "CVE-2023-24485",
-      "vendor": "citrix",
-      "product": "workspace",
-      "version": "26.7.1",
+      "cve_id": "CVE-2026-74950",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
       "severity": "HIGH",
-      "cvss_score": 7.8,
-      "description": "Vulnerabilities have been identified that, collectively, allow a standard Windows user to perform operations as SYSTEM on the computer running Citrix Workspace app."
+      "cvss_score": 8.8,
+      "description": "Privilege escalation in the Downloads API component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1, Thunderbird 154, and Thunderbird 153.1."
     },
     {
-      "cve_id": "CVE-2023-24486",
-      "vendor": "citrix",
-      "product": "workspace",
-      "version": "26.7.1",
+      "cve_id": "CVE-2026-74952",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "description": "Privilege escalation in the Application Update component. This vulnerability was fixed in Firefox 154, Thunderbird 154, Firefox ESR 153.2, and Thunderbird 153.2."
+    },
+    {
+      "cve_id": "CVE-2026-74954",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 7.5,
+      "description": "Information disclosure due to side-channel in the Storage: Cache API component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1, Thunderbird 154, and Thunderbird 153.1."
+    },
+    {
+      "cve_id": "CVE-2026-74955",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "description": "Privilege escalation in the Request Handling component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1, Thunderbird 154, and Thunderbird 153.1."
+    },
+    {
+      "cve_id": "CVE-2026-74956",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.1,
+      "description": "Same-origin policy bypass in the DOM: Service Workers component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1, Thunderbird 154, and Thunderbird 153.1."
+    },
+    {
+      "cve_id": "CVE-2026-74958",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 7.5,
+      "description": "Information disclosure in the WebRTC component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1, Thunderbird 154, and Thunderbird 153.1."
+    },
+    {
+      "cve_id": "CVE-2026-74963",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
       "severity": "MEDIUM",
-      "cvss_score": 5.5,
-      "description": "A vulnerability has been identified in Citrix Workspace app for Linux that, if exploited, may result in a malicious local user being able to gain access to the Citrix Virtual Apps and Desktops session of another user who is using the same computer from which the ICA session is launched."
+      "cvss_score": 5.4,
+      "description": "Same-origin policy bypass in the Networking: Cookies component. This vulnerability was fixed in Firefox 154, Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1."
+    },
+    {
+      "cve_id": "CVE-2026-74965",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "description": "Privilege escalation in the Shell Integration component. This vulnerability was fixed in Firefox 154, Firefox ESR 140.14, Firefox ESR 153.1, Thunderbird 154, Thunderbird 140.14, and Thunderbird 153.1."
+    },
+    {
+      "cve_id": "CVE-2026-74968",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 5.4,
+      "description": "Site isolation issue in the Graphics: WebRender component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1, Thunderbird 154, and Thunderbird 153.1."
+    },
+    {
+      "cve_id": "CVE-2026-74979",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "description": "Mitigation bypass in the Add-ons Manager component. This vulnerability was fixed in Firefox 154, Firefox ESR 153.1, Thunderbird 154, and Thunderbird 153.1."
+    },
+    {
+      "cve_id": "CVE-2026-74989",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "description": "Internally found bugs present in Firefox 153. Some of these bugs showed evidence of memory corruption or another security-relevant defect and we presume that with enough effort some of these could have been exploited. This vulnerability was fixed in Firefox 154 and Thunderbird 154."
+    },
+    {
+      "cve_id": "CVE-2026-75874",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 10.0,
+      "description": "Sandbox escape in the Remote Settings Client component. This vulnerability was fixed in Firefox 154, Thunderbird 154, Firefox ESR 115.40, Firefox ESR 140.15, Firefox ESR 153.2, Thunderbird 140.15, and Thunderbird 153.2."
+    },
+    {
+      "cve_id": "CVE-2026-84126",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 4.3,
+      "description": "Incorrect boundary conditions in the Layout: Grid component. This vulnerability was fixed in Firefox 155 and Thunderbird 155."
+    },
+    {
+      "cve_id": "CVE-2026-84128",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "description": "Privilege escalation in the WebDriver BiDi component. This vulnerability was fixed in Firefox 155 and Thunderbird 155."
+    },
+    {
+      "cve_id": "CVE-2026-84138",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "description": "Denial-of-service in the PDF Viewer component. This vulnerability was fixed in Firefox 155 and Thunderbird 155."
+    },
+    {
+      "cve_id": "CVE-2026-84142",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "description": "Internally found bugs present in Thunderbird 154. Some of these bugs showed evidence of memory corruption or another security-relevant defect and we presume that with enough effort some of these could have been exploited. This vulnerability was fixed in Firefox 155 and Thunderbird 155."
+    },
+    {
+      "cve_id": "CVE-2026-92034",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.1,
+      "description": "Site isolation issue in the Graphics component. This vulnerability was fixed in Firefox 156 and Thunderbird 156."
+    },
+    {
+      "cve_id": "CVE-2026-92036",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "description": "Incorrect boundary conditions in the Networking: HTTP component. This vulnerability was fixed in Firefox 156 and Thunderbird 156."
+    },
+    {
+      "cve_id": "CVE-2026-92037",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "description": "Incorrect boundary conditions in the DOM: Animation component. This vulnerability was fixed in Firefox 156 and Thunderbird 156."
+    },
+    {
+      "cve_id": "CVE-2026-92040",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "description": "Use-after-free in the JavaScript: WebAssembly component. This vulnerability was fixed in Firefox 156 and Thunderbird 156."
+    },
+    {
+      "cve_id": "CVE-2026-92050",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.1,
+      "description": "Sandbox escape due to race condition in the XPConnect component. This vulnerability was fixed in Firefox 156 and Thunderbird 156."
+    },
+    {
+      "cve_id": "CVE-2026-92051",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.1,
+      "description": "Spoofing issue due to invalid pointer in the Graphics component. This vulnerability was fixed in Firefox 156 and Thunderbird 156."
+    },
+    {
+      "cve_id": "CVE-2026-92061",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "description": "Incorrect boundary conditions in the Security: Process Sandboxing component. This vulnerability was fixed in Firefox 156 and Thunderbird 156."
+    },
+    {
+      "cve_id": "CVE-2026-92063",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "description": "Denial-of-service in the Audio/Video component. This vulnerability was fixed in Firefox 156 and Thunderbird 156."
+    },
+    {
+      "cve_id": "CVE-2026-92066",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "description": "Sandbox escape in the Profile Backup component. This vulnerability was fixed in Firefox 156 and Thunderbird 156."
+    },
+    {
+      "cve_id": "CVE-2026-100761",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "description": "Privilege escalation due to use-after-free in the Graphics: WebGPU component. This vulnerability was fixed in Thunderbird 157 and Firefox 157."
+    },
+    {
+      "cve_id": "CVE-2026-100763",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.1,
+      "description": "Incorrect boundary conditions in the Graphics: WebGPU component. This vulnerability was fixed in Thunderbird 157 and Firefox 157."
+    },
+    {
+      "cve_id": "CVE-2026-100764",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "description": "Privilege escalation due to incorrect boundary conditions in the Graphics: WebGPU component. This vulnerability was fixed in Thunderbird 157 and Firefox 157."
+    },
+    {
+      "cve_id": "CVE-2026-100768",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "description": "Use-after-free in the Graphics: WebGPU component. This vulnerability was fixed in Thunderbird 157 and Firefox 157."
+    },
+    {
+      "cve_id": "CVE-2026-100779",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "description": "Use-after-free in the XSLT component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17."
+    },
+    {
+      "cve_id": "CVE-2026-100780",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "description": "Use-after-free in the DOM: Core & HTML component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17."
+    },
+    {
+      "cve_id": "CVE-2026-100781",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.6,
+      "description": "Sandbox escape due to incorrect boundary conditions in the Graphics: WebRender component. This vulnerability was fixed in Firefox ESR 153.4, Thunderbird 157, Thunderbird 140.17, Thunderbird 153.4, Firefox 157, Firefox ESR 115.42, and Firefox ESR 140.17."
+    },
+    {
+      "cve_id": "CVE-2026-100793",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "description": "JIT miscompilation in the JavaScript Engine component. This vulnerability was fixed in Thunderbird 157 and Firefox 157."
+    },
+    {
+      "cve_id": "CVE-2026-100795",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "description": "Denial-of-service in the Networking component. This vulnerability was fixed in Thunderbird 157 and Firefox 157."
+    },
+    {
+      "cve_id": "CVE-2026-100796",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "description": "Use-after-free in the JavaScript: WebAssembly component. This vulnerability was fixed in Thunderbird 157 and Firefox 157."
+    },
+    {
+      "cve_id": "CVE-2026-100799",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 4.3,
+      "description": "Uninitialized memory in the Graphics: WebGPU component. This vulnerability was fixed in Thunderbird 157 and Firefox 157."
+    },
+    {
+      "cve_id": "CVE-2026-100802",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 4.3,
+      "description": "Uninitialized memory in the Graphics: WebGPU component. This vulnerability was fixed in Thunderbird 157 and Firefox 157."
+    },
+    {
+      "cve_id": "CVE-2026-100804",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.6,
+      "description": "Sandbox escape due to use-after-free in the Preferences: Backend component. This vulnerability was fixed in Thunderbird 157 and Firefox 157."
+    },
+    {
+      "cve_id": "CVE-2026-100805",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 7.5,
+      "description": "Race condition, use-after-free in the Audio/Video component. This vulnerability was fixed in Thunderbird 157 and Firefox 157."
+    },
+    {
+      "cve_id": "CVE-2026-100810",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "description": "Other issue in the DevTools component. This vulnerability was fixed in Thunderbird 157 and Firefox 157."
+    },
+    {
+      "cve_id": "CVE-2026-100813",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "description": "Invalid pointer in the JavaScript Engine: JIT component. This vulnerability was fixed in Thunderbird 157 and Firefox 157."
+    },
+    {
+      "cve_id": "CVE-2026-100817",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 5.4,
+      "description": "Other issue in the JavaScript: WebAssembly component. This vulnerability was fixed in Thunderbird 157 and Firefox 157."
+    },
+    {
+      "cve_id": "CVE-2026-106016",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "description": "Mitigation bypass in the File Handling component. This vulnerability was fixed in Firefox 157.0.1 and Thunderbird 158."
     }
   ],
   "removed": [],
@@ -182,6 +911,51 @@
       "severity": "HIGH",
       "cvss_score": 7.8,
       "description": "7-Zip XZ Decompression Heap-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of 7-Zip. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.\n\nThe specific flaw exists within the processing of XZ chunked data. Crafted XZ-compressed data can trigger an overflow of a heap-based buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-30169."
+    },
+    {
+      "cve_id": "CVE-2019-11634",
+      "vendor": "citrix",
+      "product": "workspace",
+      "version": "26.7.1",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "description": "Citrix Workspace App before 1904 for Windows has Incorrect Access Control."
+    },
+    {
+      "cve_id": "CVE-2021-22907",
+      "vendor": "citrix",
+      "product": "workspace",
+      "version": "26.7.1",
+      "severity": "HIGH",
+      "cvss_score": 7.8,
+      "description": "An improper access control vulnerability exists in Citrix Workspace App for Windows potentially allows privilege escalation in CR versions prior to 2105 and 1912 LTSR prior to CU4."
+    },
+    {
+      "cve_id": "CVE-2023-24484",
+      "vendor": "citrix",
+      "product": "workspace",
+      "version": "26.7.1",
+      "severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "description": "A malicious user can cause log files to be written to a directory that they do not have permission to write to."
+    },
+    {
+      "cve_id": "CVE-2023-24485",
+      "vendor": "citrix",
+      "product": "workspace",
+      "version": "26.7.1",
+      "severity": "HIGH",
+      "cvss_score": 7.8,
+      "description": "Vulnerabilities have been identified that, collectively, allow a standard Windows user to perform operations as SYSTEM on the computer running Citrix Workspace app."
+    },
+    {
+      "cve_id": "CVE-2023-24486",
+      "vendor": "citrix",
+      "product": "workspace",
+      "version": "26.7.1",
+      "severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "description": "A vulnerability has been identified in Citrix Workspace app for Linux that, if exploited, may result in a malicious local user being able to gain access to the Citrix Virtual Apps and Desktops session of another user who is using the same computer from which the ICA session is launched."
     },
     {
       "cve_id": "CVE-2024-6148",
