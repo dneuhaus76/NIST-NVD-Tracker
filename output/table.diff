@@ -1,5 +1,69 @@
 {
-  "added": [],
+  "added": [
+    {
+      "cve_id": "CVE-2026-147095",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "description": "Privilege escalation due to use-after-free in the Machine Learning: On Device component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
+      "cve_id": "CVE-2026-147102",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "description": "Information disclosure in the Crash Reporting component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
+      "cve_id": "CVE-2026-147104",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "description": "Information disclosure in the Layout: Form Controls component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
+      "cve_id": "CVE-2026-147106",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "description": "Information disclosure in the Crash Reporting component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
+      "cve_id": "CVE-2026-147126",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 4.2,
+      "description": "Race condition in the Networking: Cache component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
+      "cve_id": "CVE-2026-147127",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 4.2,
+      "description": "Race condition in the Networking: Cache component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
+      "cve_id": "CVE-2026-147138",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "description": "Denial-of-service in the Networking: HTTP component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    }
+  ],
   "removed": [],
   "unchanged": [
     {
