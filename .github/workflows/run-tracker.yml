@@ -11,6 +11,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: nvd-tracker-run
@@ -54,9 +56,45 @@ jobs:
             table.current
             table.previous
             table.diff
+
+  # Publish the landing page after the tables are pushed. This job exists
+  # because pages.yml (push trigger) alone missed runs, leaving the site stale.
+  deploy:
+    needs: [run]
+    if: needs.run.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Render landing page
+        run: python3 src/render.py --out html/index.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: html/
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
   # Telegram notification after the run
   notify:
-    needs: [run]
+    needs: [run, deploy]
     if: always()
     runs-on: ubuntu-latest
     steps:
