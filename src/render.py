@@ -178,8 +178,8 @@ def render_html(
         )
         parts.append("<table>")
         parts.append(
-            "<tr><th>CVE</th><th>CPE</th><th>Severity</th><th>CVSS</th>"
-            "<th>Description</th><th>Status</th></tr>"
+            "<tr><th>CVE</th><th>Severity</th><th>CVSS</th>"
+            "<th>Description</th><th>Status</th><th>CPE</th></tr>"
         )
         for e in vulns:
             status = _status_for(e, added_keys, approvals)
@@ -191,11 +191,11 @@ def render_html(
                 "<tr>"
                 f"<td class='cve'><a href='{NVD_DETAIL_URL}{html.escape(e.get('cve_id', ''))}' "
                 f"target='_blank' rel='noopener'>{html.escape(e.get('cve_id', ''))}</a></td>"
-                f"<td class='cpe-cell'>{cpe_html}</td>"
                 f"<td>{html.escape(str(e.get('severity', 'N/A')))}</td>"
                 f"<td>{cvss_txt}</td>"
                 f"<td>{html.escape(e.get('description', ''))}</td>"
                 f"<td class='st-{status}'>{status}</td>"
+                f"<td class='cpe-cell'>{cpe_html}</td>"
                 "</tr>"
             )
         parts.append("</table>")
