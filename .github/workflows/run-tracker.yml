@@ -22,6 +22,10 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      added: ${{ steps.diff_counts.outputs.added }}
+      removed: ${{ steps.diff_counts.outputs.removed }}
+      unchanged: ${{ steps.diff_counts.outputs.unchanged }}
     steps:
       - uses: actions/checkout@v4
 
@@ -41,6 +45,14 @@ jobs:
           # Local commits exist in the runner only. Push them back to the repo.
           git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           git push origin HEAD:main || echo "Nothing to push"
+
+      # Tables are in output/ (src/config.py is the SSOT for paths).
+      - name: Export diff counts
+        id: diff_counts
+        run: |
+          echo "added=$(jq '.added | length' output/table.diff)" >> "$GITHUB_OUTPUT"
+          echo "removed=$(jq '.removed | length' output/table.diff)" >> "$GITHUB_OUTPUT"
+          echo "unchanged=$(jq '.unchanged | length' output/table.diff)" >> "$GITHUB_OUTPUT"
 
       - name: Upload diff summary
         if: always()
@@ -103,6 +115,9 @@ jobs:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ vars.TG_CHAT_ID }}
           RESULT: ${{ needs.run.result }}
+          ADDED: ${{ needs.run.outputs.added }}
+          REMOVED: ${{ needs.run.outputs.removed }}
+          UNCHANGED: ${{ needs.run.outputs.unchanged }}
         run: |
           case "${RESULT}" in
             success) ICON="✅"; TEXT="SUCCESS" ;;
@@ -111,8 +126,14 @@ jobs:
             *) ICON="⚪"; TEXT="UNKNOWN" ;;
           esac
 
-          MESSAGE=$(printf '%s *NVD Tracker:* %s\n*Workflow: NIST-NVD-Tracker*\n*User:* %s' \
-            "${ICON}" "${TEXT}" "${{ github.actor }}")
+          # Diff counts only exist on success; leave them out otherwise.
+          DIFF_LINE=""
+          if [ -n "${ADDED}" ] && [ -n "${REMOVED}" ] && [ -n "${UNCHANGED}" ]; then
+            DIFF_LINE=$'\n'"*Diff:* +${ADDED} added, -${REMOVED} removed (${UNCHANGED} unchanged)"
+          fi
+
+          MESSAGE=$(printf '%s *NVD Tracker:* %s\n*Workflow: NIST-NVD-Tracker*\n*User:* %s%s' \
+            "${ICON}" "${TEXT}" "${{ github.actor }}" "${DIFF_LINE}")
 
           curl -s -f --retry 3 --retry-delay 2 --retry-all-errors -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TG_CHAT_ID}" \
