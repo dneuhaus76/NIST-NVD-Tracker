@@ -69,23 +69,20 @@ jobs:
             output/table.previous
             output/table.diff
 
-  # Publish the landing page after the tables are pushed. This job exists
-  # because pages.yml (push trigger) alone missed runs, leaving the site stale.
+  # Publish the landing page after the tables are pushed. Renders html/index.html,
+  # commits it to a dedicated pages branch and pushes it (no third-party action).
   deploy:
     needs: [run]
     if: needs.run.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: write
     concurrency:
-      group: pages
+      group: pages-deploy
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v6
-        with:
-          ref: main
 
       - uses: actions/setup-python@v7
         with:
@@ -94,15 +91,31 @@ jobs:
       - name: Render landing page
         run: python3 src/render.py --out html/index.html
 
-      - uses: actions/configure-pages@v6
+      - name: Push site to pages branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "NVD-Tracker"
+          git config user.email "nvd-tracker@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          # Fetch existing pages branch (or start a fresh orphan).
+          if ! git fetch origin pages 2>/dev/null; then
+            git checkout --orphan pages
+            git rm -rf --quiet . || true
+          else
+            git checkout -B pages FETCH_HEAD
+            find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          fi
+          cp html/index.html index.html
+          touch .nojekyll
+          git add -A
+          # No site change -> no commit, no push.
+          if git diff --cached --quiet; then echo "Site unchanged"; exit 0; fi
+          git commit -m "site: $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push origin pages
 
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: html/
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+      # Note: html/ is gitignored. The pages branch push itself keeps the repo active,
+      # so scheduled workflows keep firing.
 
   # Telegram notification after the run
   notify:

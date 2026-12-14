@@ -9,7 +9,8 @@ __pycache__/
 .venv/
 _arch/
 
-# Render output is tracked in git so repo activity keeps scheduled runs alive.
+# Render output is built in CI and pushed to the pages branch. Not tracked here.
+html/
 
 # Runtime artifacts
 *.lock
