@@ -26,6 +26,8 @@ jobs:
       added: ${{ steps.diff_counts.outputs.added }}
       removed: ${{ steps.diff_counts.outputs.removed }}
       unchanged: ${{ steps.diff_counts.outputs.unchanged }}
+      head_sha: ${{ steps.head.outputs.sha }}
+      head_sha: ${{ steps.head.outputs.sha }}
     steps:
       - uses: actions/checkout@v6
 
@@ -39,12 +41,22 @@ jobs:
         run: python src/tracker.py run --full-rebuild
 
       - name: Push table changes
+        id: push
         run: |
           git config user.name "NVD-Tracker"
           git config user.email "nvd-tracker@users.noreply.github.com"
           # Local commits exist in the runner only. Push them back to the repo.
+          if [ -z "$(git log --oneline origin/main..HEAD 2>/dev/null)" ]; then
+            echo "No local commits - nothing to push."
+            exit 0
+          fi
           git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          git push origin HEAD:main || echo "Nothing to push"
+          # Real failures must fail the job, not be swallowed as success.
+          git push origin HEAD:main
+
+      - name: Record pushed commit
+        id: head
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       # Tables are in output/ (src/config.py is the SSOT for paths).
       - name: Export diff counts
@@ -69,8 +81,8 @@ jobs:
             output/table.previous
             output/table.diff
 
-  # Publish the landing page after the tables are pushed. This job exists
-  # because pages.yml (push trigger) alone missed runs, leaving the site stale.
+  # Publish the landing page after the tables are pushed, from the exact
+  # commit this run produced (head_sha), so Pages never lags behind main.
   deploy:
     needs: [run]
     if: needs.run.result == 'success'
@@ -84,6 +96,9 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v6
+        with:
+          # Deploy exactly the tables this run pushed, not a floating main.
+          ref: ${{ needs.run.outputs.head_sha }}
 
       - uses: actions/setup-python@v7
         with:
@@ -107,6 +122,7 @@ jobs:
     needs: [run, deploy]
     if: always()
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Send Telegram Status
         env:
@@ -128,10 +144,12 @@ jobs:
           DIFF_LINE=""
           if [ -n "${ADDED}" ] && [ -n "${REMOVED}" ] && [ -n "${UNCHANGED}" ]; then
             DIFF_LINE=$'\n'"*Diff:* +${ADDED} added, -${REMOVED} removed (${UNCHANGED} unchanged)"
+          elif [ "$RESULT" = "success" ]; then
+            DIFF_LINE=$'\n'"*Diff:* n/a (counts missing)"
           fi
 
           MESSAGE=$(printf '%s *NVD Tracker:* %s\n*Workflow: NIST-NVD-Tracker*\n*User:* %s%s' \
-            "${ICON}" "${TEXT}" "${{ github.actor }}" "${DIFF_LINE}")
+            "${ICON}" "${TEXT}" "$GITHUB_ACTOR" "${DIFF_LINE}")
 
           curl -s -f --retry 3 --retry-delay 2 --retry-all-errors -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TG_CHAT_ID}" \

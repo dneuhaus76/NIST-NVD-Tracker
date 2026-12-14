@@ -4,6 +4,8 @@ Watches a list of products daily for new vulnerabilities in the
 [NIST NVD](https://nvd.nist.gov) database and shows the changes as a
 static landing page.
 
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+
 **Live:** [dneuhaus76.github.io/NIST-NVD-Tracker](https://dneuhaus76.github.io/NIST-NVD-Tracker/)
 
 ![delta](_assets/delta.jpg)
@@ -82,3 +84,9 @@ Actions*). `html/index.html` stays out of git; every run rebuilds it.
 
 `html/index.html` is pure static HTML with no JavaScript dependency - it can
 also be opened locally or hosted on any other static host.
+
+## License
+
+| License | NIST-NVD-Tracker |
+| :--- | :---: |
+| [Apache-2.0](LICENSE) (permissive + patent grant) — keep notices; state changes in modified files.<br><br>Copyright (C) 2026 Daniel Neuhaus | ![delta](_assets/delta.jpg) |
