@@ -10,6 +10,7 @@ import html
 import json
 import os
 import sys
+from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import diff_engine  # noqa: E402
@@ -159,10 +160,12 @@ def render_html(
     total = len(entries)
     new_count = len(diff.get("added", []))
     gone_count = len(removed)
+    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     parts.append(
         f"<p class='summary'>{total} vulnerabilities &middot; "
         f"{new_count} new &middot; {gone_count} removed</p>"
     )
+    parts.append(f"<p class='generated'>Generated at: {generated_at}</p>")
 
     for (vendor, product, version), vulns in groups.items():
         gk = (vendor, product, version)
@@ -221,6 +224,7 @@ def _css() -> str:
 body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:1100px;color:#1a1a1a;padding:0 1rem}
 h1{margin-bottom:.25rem}
 .summary{color:#555;margin-top:0}
+.generated{font-size:.8rem;color:#999;margin-top:-.75rem;font-family:monospace}
 details{border:1px solid #ddd;border-radius:6px;padding:.5rem 1rem;margin:1rem 0;overflow-x:auto}
 summary{cursor:pointer;font-weight:600;display:flex;align-items:center;gap:.75rem;padding:.25rem 0}
 .p-info{display:flex;align-items:center;gap:.6rem}
