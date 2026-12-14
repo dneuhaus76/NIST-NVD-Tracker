@@ -4,7 +4,7 @@ Watches a list of products daily for new vulnerabilities in the
 [NIST NVD](https://nvd.nist.gov) database and shows the changes as a
 static landing page.
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 
 **Live:** [dneuhaus76.github.io/NIST-NVD-Tracker](https://dneuhaus76.github.io/NIST-NVD-Tracker/)
 
@@ -89,4 +89,4 @@ also be opened locally or hosted on any other static host.
 
 | License | NIST-NVD-Tracker |
 | :--- | :---: |
-| [Apache-2.0](LICENSE) (permissive + patent grant) — keep notices; state changes in modified files.<br><br>Copyright (C) 2026 Daniel Neuhaus | ![delta](_assets/delta.jpg) |
+| [GPL-3.0](LICENSE) (copyleft) — derivatives must stay open source.<br><br>Copyright (C) 2026 Daniel Neuhaus | ![delta](_assets/delta.jpg) |
