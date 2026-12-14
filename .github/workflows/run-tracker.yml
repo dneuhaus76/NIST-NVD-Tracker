@@ -27,9 +27,9 @@ jobs:
       removed: ${{ steps.diff_counts.outputs.removed }}
       unchanged: ${{ steps.diff_counts.outputs.unchanged }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
@@ -58,16 +58,16 @@ jobs:
         if: always()
         run: |
           echo "## Diff result" >> "$GITHUB_STEP_SUMMARY"
-          cat table.diff >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          cat output/table.diff >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: tables
           path: |
-            table.current
-            table.previous
-            table.diff
+            output/table.current
+            output/table.previous
+            output/table.diff
 
   # Publish the landing page after the tables are pushed. This job exists
   # because pages.yml (push trigger) alone missed runs, leaving the site stale.
@@ -83,11 +83,11 @@ jobs:
       group: pages
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
