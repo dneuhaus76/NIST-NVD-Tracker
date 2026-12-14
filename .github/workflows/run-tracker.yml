@@ -27,7 +27,6 @@ jobs:
       removed: ${{ steps.diff_counts.outputs.removed }}
       unchanged: ${{ steps.diff_counts.outputs.unchanged }}
       head_sha: ${{ steps.head.outputs.sha }}
-      head_sha: ${{ steps.head.outputs.sha }}
     steps:
       - uses: actions/checkout@v6
 
