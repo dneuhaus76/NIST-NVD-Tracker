@@ -9,7 +9,8 @@ __pycache__/
 .venv/
 _arch/
 
-# Render output is built in CI and pushed to the pages branch. Not tracked here.
+# Render output: html/index.html is deployed to GitHub Pages by run-tracker.yml.
+# It is reproducible via `render.py --at <hash>`; not tracked in git here.
 html/
 
 # Runtime artifacts
