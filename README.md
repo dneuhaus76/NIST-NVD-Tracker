@@ -76,10 +76,10 @@ details: see `AGENTS.md`.
 
 The landing page is live: **[dneuhaus76.github.io/NIST-NVD-Tracker](https://dneuhaus76.github.io/NIST-NVD-Tracker/)**
 
-Deployment runs automatically: on every push to `main`, the action
-`.github/workflows/pages.yml` renders the page from the committed tables and
-deploys it to GitHub Pages (source: *GitHub Actions*, enabled once in the repo
-settings).
+Deployment runs automatically: `.github/workflows/run-tracker.yml` renders the
+page from the committed tables and deploys it to GitHub Pages (source: *GitHub
+Actions*). `html/index.html` is tracked in git so every run keeps repo activity
+and scheduled workflows alive.
 
 `html/index.html` is pure static HTML with no JavaScript dependency - it can
 also be opened locally or hosted on any other static host.

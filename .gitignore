@@ -9,9 +9,7 @@ __pycache__/
 .venv/
 _arch/
 
-# Render output: html/index.html is deployed to GitHub Pages by pages.yml.
-# It is reproducible via `render.py --at <hash>`; not tracked in git here.
-html/
+# Render output is tracked in git so repo activity keeps scheduled runs alive.
 
 # Runtime artifacts
 *.lock

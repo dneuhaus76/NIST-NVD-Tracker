@@ -47,7 +47,7 @@ NIST-NVD-Tracker/
 │   ├── table.diff     # diff result (JSON)
 │   └── approvals.json # ignored CVEs (created on demand)
 ├── data/              # cache, not tracked: index.db, *.gz, web.log
-├── html/              # generated landing page, ignored by git, via render.py
+├── html/              # generated landing page, tracked in git via render.py
 └── _arch/             # old documents - DO NOT READ
 ```
 
