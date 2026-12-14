@@ -42,8 +42,9 @@ jobs:
       - name: Push table changes
         id: push
         run: |
-          git config user.name "NVD-Tracker"
-          git config user.email "nvd-tracker@users.noreply.github.com"
+          # Canonical GitHub App identity - keeps commits linked to the workflow, not a personal account.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Local commits exist in the runner only. Push them back to the repo.
           if [ -z "$(git log --oneline origin/main..HEAD 2>/dev/null)" ]; then
             echo "No local commits - nothing to push."
