@@ -117,7 +117,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
 
-  # Telegram notification after the run
+  # Telegram notification after the run + deploy
   notify:
     needs: [run, deploy]
     if: always()
@@ -128,11 +128,21 @@ jobs:
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ vars.TG_CHAT_ID }}
-          RESULT: ${{ needs.run.result }}
+          RUN_RESULT: ${{ needs.run.result }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
           ADDED: ${{ needs.run.outputs.added }}
           REMOVED: ${{ needs.run.outputs.removed }}
           UNCHANGED: ${{ needs.run.outputs.unchanged }}
         run: |
+          # Overall result: fail if ANY dependency failed or was cancelled.
+          if [ "${RUN_RESULT}" = "cancelled" ] || [ "${DEPLOY_RESULT}" = "cancelled" ]; then
+            RESULT="cancelled"
+          elif [ "${RUN_RESULT}" != "success" ] || [ "${DEPLOY_RESULT}" != "success" ]; then
+            RESULT="failure"
+          else
+            RESULT="success"
+          fi
+
           case "${RESULT}" in
             success) ICON="✅"; TEXT="SUCCESS" ;;
             failure) ICON="❌"; TEXT="FAILED" ;;
@@ -140,16 +150,28 @@ jobs:
             *) ICON="⚪"; TEXT="UNKNOWN" ;;
           esac
 
+          # Show which job failed (skip 'skipped' - that is expected when run fails first).
+          DETAIL=""
+          if [ "${RUN_RESULT}" != "success" ] && [ "${RUN_RESULT}" != "skipped" ]; then
+            DETAIL="run:${RUN_RESULT}"
+          fi
+          if [ "${DEPLOY_RESULT}" != "success" ] && [ "${DEPLOY_RESULT}" != "skipped" ]; then
+            DETAIL="${DETAIL:+${DETAIL}, }deploy:${DEPLOY_RESULT}"
+          fi
+
           # Diff counts only exist on success; leave them out otherwise.
           DIFF_LINE=""
           if [ -n "${ADDED}" ] && [ -n "${REMOVED}" ] && [ -n "${UNCHANGED}" ]; then
             DIFF_LINE=$'\n'"*Diff:* +${ADDED} added, -${REMOVED} removed (${UNCHANGED} unchanged)"
-          elif [ "$RESULT" = "success" ]; then
-            DIFF_LINE=$'\n'"*Diff:* n/a (counts missing)"
           fi
 
-          MESSAGE=$(printf '%s *NVD Tracker:* %s\n*Workflow: NIST-NVD-Tracker*\n*User:* %s%s' \
-            "${ICON}" "${TEXT}" "$GITHUB_ACTOR" "${DIFF_LINE}")
+          DETAIL_LINE=""
+          if [ -n "${DETAIL}" ]; then
+            DETAIL_LINE=$'\n'"*Failed:* ${DETAIL}"
+          fi
+
+          MESSAGE=$(printf '%s *NVD Tracker:* %s\n*Workflow: NIST-NVD-Tracker*\n*User:* %s%s%s' \
+            "${ICON}" "${TEXT}" "$GITHUB_ACTOR" "${DETAIL_LINE}" "${DIFF_LINE}")
 
           curl -s -f --retry 3 --retry-delay 2 --retry-all-errors -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TG_CHAT_ID}" \
