@@ -1,116 +1,133 @@
 {
   "added": [
     {
-      "cve_id": "CVE-2026-147089",
-      "vendor": "mozilla",
-      "product": "firefox",
-      "version": "153.8.0",
-      "severity": "CRITICAL",
-      "cvss_score": 9.6,
-      "description": "Sandbox escape in the DOM: Workers component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
-    },
-    {
-      "cve_id": "CVE-2026-147098",
-      "vendor": "mozilla",
-      "product": "firefox",
-      "version": "153.8.0",
-      "severity": "CRITICAL",
-      "cvss_score": 9.6,
-      "description": "Sandbox escape due to incorrect boundary conditions in the Graphics: WebGPU component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
-    },
-    {
-      "cve_id": "CVE-2026-147110",
-      "vendor": "mozilla",
-      "product": "firefox",
-      "version": "153.8.0",
+      "cve_id": "CVE-2026-66759",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.4",
       "severity": "HIGH",
-      "cvss_score": 8.8,
-      "description": "Incorrect boundary conditions in the JavaScript Engine: JIT component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+      "cvss_score": 7.1,
+      "description": "A flaw was found in the file-icns plugin in GIMP. When applying a decompressed mask during ICNS image processing, the plugin reads from the mask data buffer without verifying if the cursor exceeds the allocated resource size. If a crafted file contains a truncated mask resource, the icns_decompress function continues reading past the bounds of the buffer. This out-of-bounds read vulnerability results in information disclosure of heap contents, where memory contents are leaked as alpha channel pixel values, or a crash leading to a denial of service if unmapped memory is accessed."
     },
     {
-      "cve_id": "CVE-2026-147111",
-      "vendor": "mozilla",
-      "product": "firefox",
-      "version": "153.8.0",
+      "cve_id": "CVE-2026-59087",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.4",
       "severity": "HIGH",
-      "cvss_score": 8.1,
-      "description": "Site isolation issue in the DOM: Navigation component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+      "cvss_score": 7.8,
+      "description": "A flaw was found in the GIMP image manipulation program, specifically within its Seattle Filmworks file loader. A remote attacker could exploit this vulnerability by tricking a user into opening a specially crafted Seattle Filmworks file. This could lead to a heap overflow, allowing the attacker to write several kilobytes of controlled data beyond the intended memory buffer. Such an overflow can result in memory corruption, potentially leading to arbitrary code execution or a denial of service."
     },
     {
-      "cve_id": "CVE-2026-147115",
-      "vendor": "mozilla",
-      "product": "firefox",
-      "version": "153.8.0",
+      "cve_id": "CVE-2026-59088",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.4",
+      "severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "description": "A flaw was found in GIMP. A signed integer overflow vulnerability exists in the `file-fli` plugin when processing FLI image files. This occurs due to an incorrect calculation during memory allocation for image buffers, where the multiplication of image width and height can exceed the maximum integer value. A remote attacker could exploit this by tricking a user into opening a specially crafted FLI file, leading to the application crashing and resulting in a denial of service."
+    },
+    {
+      "cve_id": "CVE-2026-78465",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.4",
       "severity": "HIGH",
-      "cvss_score": 8.8,
-      "description": "Incorrect boundary conditions, invalid pointer in the WebRTC: Networking component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+      "cvss_score": 7.0,
+      "description": "A flaw was found in the file-pcx plugin in GIMP, affecting 32-bit builds only. When processing a PCX image file, the plugin calculates memory allocation sizes based on the image dimensions and the number of color planes. If a crafted file sets the number of planes to 4 alongside sufficiently large dimensions, the calculation exceeds the 32-bit integer limit and overflows, resulting in an undersized heap-based buffer allocation. This integer overflow issue results in a heap-based buffer overflow when the plugin subsequently writes image data into the undersized buffer, causing memory corruption, potentially leading to arbitrary code execution or a denial of service."
     },
     {
-      "cve_id": "CVE-2026-147119",
-      "vendor": "mozilla",
-      "product": "firefox",
-      "version": "153.8.0",
+      "cve_id": "CVE-2026-80101",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.4",
+      "severity": "MEDIUM",
+      "cvss_score": 4.4,
+      "description": "A flaw was found in the file-xwd plugin in GIMP. When processing a specially crafted XWD image file, the plugin validates the image width and bytes-per-line parameters independently rather than ensuring their combined values are consistent with the allocated buffer size. This incorrect validation leads to improper bounds checking, causing a heap out-of-bounds read. This issue can result in an application crash, leading to a denial of service or a limited information disclosure of heap memory contents into the produced image."
+    },
+    {
+      "cve_id": "CVE-2026-79902",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.4",
+      "severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "description": "A flaw was found in the Seattle FilmWorks plugin in GIMP. When processing a specially crafted SFW image file, the plugin allocates a Variable-Length Array (VLA) on the stack without integer overflow checks, causing an unbounded stack allocation. This issue leads to an application crash, resulting in a denial of service."
+    },
+    {
+      "cve_id": "CVE-2026-82324",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.4",
+      "severity": "MEDIUM",
+      "cvss_score": 6.1,
+      "description": "A flaw was found in the file-iff (IFF/ILBM) plugin in GIMP. When processing a specially crafted IFF/ILBM image file, the plugin does not properly validate the HAM row size and improperly handles cases where the number of color planes (nPlanes) is zero. This causes a row size mismatch that bypasses memory bounds checking, resulting in heap out-of-bounds reads. This issue can result in an application crash, leading to a denial of service or a limited information disclosure of heap memory contents."
+    },
+    {
+      "cve_id": "CVE-2026-82328",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.4",
+      "severity": "MEDIUM",
+      "cvss_score": 6.1,
+      "description": "A flaw was found in the file-ico plugin in GIMP. When processing a specially crafted ICO image file, the plugin does not properly validate the used_clrs (palette count) parameter. This incorrect validation leads to improper memory bounds checking, resulting in a heap out-of-bounds read. This issue can result in an application crash, leading to a denial of service or a limited information disclosure of heap memory contents."
+    },
+    {
+      "cve_id": "CVE-2026-82330",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.4",
+      "severity": "MEDIUM",
+      "cvss_score": 6.1,
+      "description": "A flaw was found in the file-pvr plugin in GIMP. When processing a specially crafted PVR image file, the VQ (compressed) decoder does not properly perform memory bounds checking. This missing validation results in a heap out-of-bounds read. This issue can result in an application crash, leading to a denial of service or a limited information disclosure of heap memory contents."
+    },
+    {
+      "cve_id": "CVE-2026-82343",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.4",
+      "severity": "MEDIUM",
+      "cvss_score": 6.1,
+      "description": "A flaw was found in the file-psd plugin in GIMP. When processing a specially crafted PSD image file, the plugin does not properly validate the channel-count parameter. This incorrect validation leads to improper memory bounds checking, resulting in both a heap out-of-bounds read and a stack out-of-bounds access. This issue can result in an application crash, leading to a denial of service or a limited information disclosure of memory contents."
+    },
+    {
+      "cve_id": "CVE-2026-90949",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.4",
       "severity": "HIGH",
-      "cvss_score": 7.5,
-      "description": "Invalid pointer in the JavaScript Engine component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+      "cvss_score": 7.8,
+      "description": "A flaw was found in GIMP's PSP (Paint Shop Pro) file loader. When processing a compressed selection channel, a heap-based buffer overflow can occur due to a mismatch between the allocated buffer size and the amount of data decompressed. A remote attacker could exploit this vulnerability by crafting a malicious PSP file. Opening this file in GIMP could lead to a crash or arbitrary code execution."
     },
     {
-      "cve_id": "CVE-2026-147121",
-      "vendor": "mozilla",
-      "product": "firefox",
-      "version": "153.8.0",
-      "severity": "CRITICAL",
-      "cvss_score": 9.8,
-      "description": "Mitigation bypass in the DOM: Web Authentication component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
-    },
-    {
-      "cve_id": "CVE-2026-147123",
-      "vendor": "mozilla",
-      "product": "firefox",
-      "version": "153.8.0",
-      "severity": "CRITICAL",
-      "cvss_score": 9.8,
-      "description": "Mitigation bypass in the DOM: Networking component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
-    },
-    {
-      "cve_id": "CVE-2026-147124",
-      "vendor": "mozilla",
-      "product": "firefox",
-      "version": "153.8.0",
-      "severity": "CRITICAL",
-      "cvss_score": 9.8,
-      "description": "Mitigation bypass in the DOM: Web Authentication component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
-    },
-    {
-      "cve_id": "CVE-2026-147125",
-      "vendor": "mozilla",
-      "product": "firefox",
-      "version": "153.8.0",
+      "cve_id": "CVE-2026-66758",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.4",
       "severity": "HIGH",
-      "cvss_score": 8.8,
-      "description": "Incorrect boundary conditions in the Web Audio component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+      "cvss_score": 7.8,
+      "description": "A flaw was found in the file-fits plugin in GIMP. When processing a FITS image file, the plugin calculates memory allocation sizes using signed 32-bit integers for width and height. If a crafted file sets both values to large values, their product exceeds 2^31 and overflows, resulting in an undersized heap-based buffer allocation. This integer overflow issue results in a heap-based buffer overflow when cfitsio subsequently writes a full row of pixels in the buffer, causing memory corruption, potentially leading to arbitrary code execution or a denial of service."
     },
     {
-      "cve_id": "CVE-2026-147130",
-      "vendor": "mozilla",
-      "product": "firefox",
-      "version": "153.8.0",
-      "severity": "CRITICAL",
-      "cvss_score": 9.8,
-      "description": "Mitigation bypass in the CSS Parsing and Computation component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+      "cve_id": "CVE-2026-90948",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.4",
+      "severity": "HIGH",
+      "cvss_score": 7.8,
+      "description": "A flaw was found in GIMP's ICO file loader. When processing an ICO file containing an embedded PNG image, an integer overflow can occur during the calculation of the required buffer size. This leads to an undersized buffer being allocated, causing a heap-based buffer overflow when the decoded pixel data is written. A remote attacker could exploit this by crafting a malicious ICO file, which, when opened, could lead to arbitrary code execution or a crash."
     },
     {
-      "cve_id": "CVE-2026-147131",
-      "vendor": "mozilla",
-      "product": "firefox",
-      "version": "153.8.0",
-      "severity": "CRITICAL",
-      "cvss_score": 9.8,
-      "description": "Mitigation bypass in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+      "cve_id": "CVE-2026-90947",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.4",
+      "severity": "HIGH",
+      "cvss_score": 7.8,
+      "description": "A flaw was found in GIMP. When processing a specially crafted lighting preset file, the Lighting Effects filter does not properly validate the number of light sources. This can lead to an out-of-bounds write, corrupting memory. An attacker could exploit this by convincing a user to open a malicious preset file, potentially causing a crash or enabling arbitrary code execution."
     }
   ],
-  "removed": [],
-  "unchanged": [
+  "removed": [
     {
       "cve_id": "CVE-2025-53816",
       "vendor": "7-zip",
@@ -247,6 +264,53 @@
       "description": "7-Zip XZ Decompression Heap-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of 7-Zip. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.\n\nThe specific flaw exists within the processing of XZ chunked data. Crafted XZ-compressed data can trigger an overflow of a heap-based buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-30169."
     },
     {
+      "cve_id": "CVE-2026-25926",
+      "vendor": "notepad-plus-plus",
+      "product": "notepad++",
+      "version": "8.8.9",
+      "severity": "HIGH",
+      "cvss_score": 7.3,
+      "description": "Notepad++ is a free and open-source source code editor. An Unsafe Search Path vulnerability (CWE-426) exists in versions prior to 8.9.2 when launching Windows Explorer without an absolute executable path. This may allow execution of a malicious explorer.exe if an attacker can control the process working directory. Under certain conditions, this could lead to arbitrary code execution in the context of the running application. Version 8.9.2 patches the issue."
+    },
+    {
+      "cve_id": "CVE-2026-48770",
+      "vendor": "notepad-plus-plus",
+      "product": "notepad++",
+      "version": "8.8.9",
+      "severity": "MEDIUM",
+      "cvss_score": 5.0,
+      "description": "Notepad++ is a free and open-source source code editor. Prior to 8.9.6.1, a local process in the same interactive Windows session can send a malformed WM_COPYDATA message to Notepad++ using the COPYDATA_FULL_CMDLINE path. The handler appears to process COPYDATASTRUCT.lpData as an unbounded NUL-terminated wchar_t* instead of enforcing COPYDATASTRUCT.cbData. This vulnerability is fixed in 8.9.6.1."
+    },
+    {
+      "cve_id": "CVE-2026-48778",
+      "vendor": "notepad-plus-plus",
+      "product": "notepad++",
+      "version": "8.8.9",
+      "severity": "HIGH",
+      "cvss_score": 7.8,
+      "description": "Notepad++ is a free and open-source source code editor. Prior to 8.9.6.1, the <GUIConfig name=\"commandLineInterpreter\"> tag in config.xml is read by NppXml::value() (Parameters.cpp:6430) and stored in _nppGUI._commandLineInterpreter without any validation, whitelist, or digital signature check. When the user triggers IDM_FILE_OPEN_CMD (File → Open Containing Folder → cmd), NppCommands.cpp:228 creates a Command object with this value and calls run(), which invokes ShellExecute (RunDlg.cpp:221) with the attacker-controlled string as the executable path. This vulnerability is fixed in 8.9.6.1."
+    },
+    {
+      "cve_id": "CVE-2026-48800",
+      "vendor": "notepad-plus-plus",
+      "product": "notepad++",
+      "version": "8.8.9",
+      "severity": "HIGH",
+      "cvss_score": 7.8,
+      "description": "Notepad++ is a free and open-source source code editor. Prior to 8.9.6.1, the <Command> tag text content inside <UserDefinedCommands> in shortcuts.xml is read by NppXml::value(aNode) (Parameters.cpp:3658) in the feedUserCmds() function and stored in UserCommand._cmd without any validation. When the user clicks the corresponding entry in the Run menu, NppCommands.cpp:4264 creates a Command object with string2wstring(ucmd.getCmd()) and calls run(), which invokes ShellExecute (RunDlg.cpp:221) with the attacker-controlled string as the executable path. The injected command appears as a normal menu item in the Run menu, making it a viable persistence mechanism.  This vulnerability is fixed in 8.9.6.1."
+    },
+    {
+      "cve_id": "CVE-2026-52885",
+      "vendor": "notepad-plus-plus",
+      "product": "notepad++",
+      "version": "8.8.9",
+      "severity": "HIGH",
+      "cvss_score": 7.5,
+      "description": "Notepad++ is a free and open-source source code editor. Prior to 8.9.6.4, NppCommands.cpp checks the HMAC of the on-disk shortcuts.xml at the moment a user command fires (Time-of-Check). However, the command payload is taken from the in-memory _userCommands vector, which is populated at application startup and never re-synchronized with the on-disk file (Time-of-Use). Swapping shortcuts.xml between startup and command execution causes the HMAC check to validate a clean file while a malicious command runs. An attacker with write access to shortcuts.xml places a malicious version on disk before launch, then immediately restores the legitimate file. The HMAC check at execution time validates the restored legitimate file (check passes), while the malicious payload executes from memory. This vulnerability is fixed in 8.9.6.4."
+    }
+  ],
+  "unchanged": [
+    {
       "cve_id": "CVE-2023-38560",
       "vendor": "artifex",
       "product": "ghostscript",
@@ -259,7 +323,7 @@
       "cve_id": "CVE-2019-11634",
       "vendor": "citrix",
       "product": "workspace",
-      "version": "26.7.1",
+      "version": "26.7.0",
       "severity": "CRITICAL",
       "cvss_score": 9.8,
       "description": "Citrix Workspace App before 1904 for Windows has Incorrect Access Control."
@@ -268,7 +332,7 @@
       "cve_id": "CVE-2021-22907",
       "vendor": "citrix",
       "product": "workspace",
-      "version": "26.7.1",
+      "version": "26.7.0",
       "severity": "HIGH",
       "cvss_score": 7.8,
       "description": "An improper access control vulnerability exists in Citrix Workspace App for Windows potentially allows privilege escalation in CR versions prior to 2105 and 1912 LTSR prior to CU4."
@@ -277,7 +341,7 @@
       "cve_id": "CVE-2023-24484",
       "vendor": "citrix",
       "product": "workspace",
-      "version": "26.7.1",
+      "version": "26.7.0",
       "severity": "MEDIUM",
       "cvss_score": 5.5,
       "description": "A malicious user can cause log files to be written to a directory that they do not have permission to write to."
@@ -286,7 +350,7 @@
       "cve_id": "CVE-2023-24485",
       "vendor": "citrix",
       "product": "workspace",
-      "version": "26.7.1",
+      "version": "26.7.0",
       "severity": "HIGH",
       "cvss_score": 7.8,
       "description": "Vulnerabilities have been identified that, collectively, allow a standard Windows user to perform operations as SYSTEM on the computer running Citrix Workspace app."
@@ -295,7 +359,7 @@
       "cve_id": "CVE-2023-24486",
       "vendor": "citrix",
       "product": "workspace",
-      "version": "26.7.1",
+      "version": "26.7.0",
       "severity": "MEDIUM",
       "cvss_score": 5.5,
       "description": "A vulnerability has been identified in Citrix Workspace app for Linux that, if exploited, may result in a malicious local user being able to gain access to the Citrix Virtual Apps and Desktops session of another user who is using the same computer from which the ICA session is launched."
@@ -304,7 +368,7 @@
       "cve_id": "CVE-2024-6148",
       "vendor": "citrix",
       "product": "workspace",
-      "version": "26.7.1",
+      "version": "26.7.0",
       "severity": "MEDIUM",
       "cvss_score": 5.3,
       "description": "Bypass of GACS Policy Configuration settings in Citrix Workspace app for HTML5"
@@ -313,7 +377,7 @@
       "cve_id": "CVE-2024-6149",
       "vendor": "citrix",
       "product": "workspace",
-      "version": "26.7.1",
+      "version": "26.7.0",
       "severity": "MEDIUM",
       "cvss_score": 4.8,
       "description": "Redirection of users to a vulnerable URL in Citrix Workspace app for HTML5"
@@ -322,7 +386,7 @@
       "cve_id": "CVE-2024-6286",
       "vendor": "citrix",
       "product": "workspace",
-      "version": "26.7.1",
+      "version": "26.7.0",
       "severity": "HIGH",
       "cvss_score": 8.5,
       "description": "Local Privilege escalation allows a low-privileged user to gain SYSTEM privileges  in Citrix Workspace app for Windows"
@@ -331,7 +395,7 @@
       "cve_id": "CVE-2024-7889",
       "vendor": "citrix",
       "product": "workspace",
-      "version": "26.7.1",
+      "version": "26.7.0",
       "severity": "HIGH",
       "cvss_score": 7.0,
       "description": "Local privilege escalation allows a low-privileged user to gain SYSTEM privileges in Citrix Workspace app for Windows"
@@ -340,7 +404,7 @@
       "cve_id": "CVE-2024-7890",
       "vendor": "citrix",
       "product": "workspace",
-      "version": "26.7.1",
+      "version": "26.7.0",
       "severity": "MEDIUM",
       "cvss_score": 5.4,
       "description": "Local privilege escalation allows a low-privileged user to gain SYSTEM privileges in Citrix Workspace app for Windows"
@@ -349,7 +413,7 @@
       "cve_id": "CVE-2025-4879",
       "vendor": "citrix",
       "product": "workspace",
-      "version": "26.7.1",
+      "version": "26.7.0",
       "severity": "HIGH",
       "cvss_score": 7.3,
       "description": "Local Privilege escalation allows a low-privileged user to gain SYSTEM privileges in Citrix Workspace app for Windows"
@@ -358,7 +422,7 @@
       "cve_id": "CVE-2025-8672",
       "vendor": "gimp",
       "product": "gimp",
-      "version": "3.2.8.0",
+      "version": "3.2.4",
       "severity": "MEDIUM",
       "cvss_score": 4.8,
       "description": "MacOS version of GIMP bundles a Python interpreter that inherits the Transparency, Consent, and Control (TCC) permissions\ngranted by the user to the main application bundle. An attacker with local user access can\ninvoke this interpreter with arbitrary commands or scripts, leveraging the\napplication's previously granted TCC permissions to access user's files in privacy-protected folders without triggering user prompts. Accessing other resources beyond previously granted TCC permissions will prompt the user for approval in the name of GIMP, potentially disguising attacker's malicious intent.\n\nThis issue has been fixed in 3.1.4.2 version of GIMP."
@@ -367,7 +431,7 @@
       "cve_id": "CVE-2026-40915",
       "vendor": "gimp",
       "product": "gimp",
-      "version": "3.2.8.0",
+      "version": "3.2.4",
       "severity": "MEDIUM",
       "cvss_score": 5.5,
       "description": "A flaw was found in GIMP. A remote attacker could exploit an integer overflow vulnerability in the FITS image loader by providing a specially crafted FITS file. This integer overflow leads to a zero-byte memory allocation, which is then subjected to a heap buffer overflow when processing pixel data. Successful exploitation could result in a denial of service (DoS) or potentially arbitrary code execution."
@@ -376,7 +440,7 @@
       "cve_id": "CVE-2026-40916",
       "vendor": "gimp",
       "product": "gimp",
-      "version": "3.2.8.0",
+      "version": "3.2.4",
       "severity": "MEDIUM",
       "cvss_score": 5.0,
       "description": "A flaw was found in GIMP. A stack buffer overflow vulnerability in the TIM image loader's 4BPP decoding path allows a local user to cause a Denial of Service (DoS). By opening a specially crafted TIM image file, the application crashes due to an unconditional overflow when writing to a variable-length array."
@@ -385,7 +449,7 @@
       "cve_id": "CVE-2026-40917",
       "vendor": "gimp",
       "product": "gimp",
-      "version": "3.2.8.0",
+      "version": "3.2.4",
       "severity": "MEDIUM",
       "cvss_score": 5.0,
       "description": "A flaw was found in GIMP. This vulnerability, a heap buffer over-read in the `icns_slurp()` function, occurs when processing specially crafted ICNS image files. An attacker could provide a malicious ICNS file, potentially leading to application crashes or information disclosure on systems that process such files."
@@ -394,7 +458,7 @@
       "cve_id": "CVE-2026-40918",
       "vendor": "gimp",
       "product": "gimp",
-      "version": "3.2.8.0",
+      "version": "3.2.4",
       "severity": "MEDIUM",
       "cvss_score": 5.5,
       "description": "A flaw was found in GIMP. Processing a specially crafted PVR image file with large dimensions can lead to a denial of service (DoS). This occurs due to a stack-based buffer overflow and an out-of-bounds read in the PVR image loader, causing the application to crash. Systems that process untrusted PVR image files are affected."
@@ -403,7 +467,7 @@
       "cve_id": "CVE-2026-40919",
       "vendor": "gimp",
       "product": "gimp",
-      "version": "3.2.8.0",
+      "version": "3.2.4",
       "severity": "MEDIUM",
       "cvss_score": 6.1,
       "description": "A flaw was found in GIMP. This vulnerability, a buffer overflow in the `file-seattle-filmworks` plugin, can be exploited when a user opens a specially crafted Seattle Filmworks file. A remote attacker could leverage this to cause a denial of service (DoS), leading to the plugin crashing and potentially impacting the stability of the GIMP application."
@@ -412,7 +476,7 @@
       "cve_id": "CVE-2026-6384",
       "vendor": "gimp",
       "product": "gimp",
-      "version": "3.2.8.0",
+      "version": "3.2.4",
       "severity": "HIGH",
       "cvss_score": 7.3,
       "description": "A flaw was found in gimp. This buffer overflow vulnerability in the GIF image loading component's `ReadJeffsImage` function allows an attacker to write beyond an allocated buffer by processing a specially crafted GIF file. This can lead to a denial of service or potentially arbitrary code execution."
@@ -421,7 +485,7 @@
       "cve_id": "CVE-2026-6695",
       "vendor": "gimp",
       "product": "gimp",
-      "version": "3.2.8.0",
+      "version": "3.2.4",
       "severity": "MEDIUM",
       "cvss_score": 5.5,
       "description": "A flaw was found in GIMP. A remote attacker could exploit this by tricking a user into opening a specially crafted PAA (Paint Shop Pro Array) image file. This vulnerability, a heap-based out-of-bounds write in the decode_lzss() function of the PAA file format plugin, allows data to be written beyond the intended memory buffer. This could lead to heap metadata corruption and potentially enable the attacker to execute arbitrary code on the affected system."
@@ -430,7 +494,7 @@
       "cve_id": "CVE-2026-78475",
       "vendor": "gimp",
       "product": "gimp",
-      "version": "3.2.8.0",
+      "version": "3.2.4",
       "severity": "MEDIUM",
       "cvss_score": 6.1,
       "description": "A flaw was found in the file-pix (ESM) plugin in GIMP. When processing a specially crafted PIX image file, the plugin allocates a Variable-Length Array (VLA) on the stack without proper bounds checking, causing an unbounded stack allocation followed by a 21-byte stack over-read. This can result in a denial of service due to stack exhaustion and a limited information disclosure of stack memory contents into an intermediate file."
@@ -439,7 +503,7 @@
       "cve_id": "CVE-2007-4463",
       "vendor": "ghisler",
       "product": "total_commander",
-      "version": "11.58.1",
+      "version": "11.58",
       "severity": "N/A",
       "cvss_score": 5.0,
       "description": "The Fileinfo 2.0.9 plugin for Total Commander allows user-assisted remote attackers to cause a denial of service (unhandled exception) via an invalid RVA address function pointer in (1) an IMAGE_THUNK_DATA structure, involving the (a) OriginalFirstThunk and (b) FirstThunk IMAGE_IMPORT_DESCRIPTOR fields, or (2) the AddressOfNames IMAGE_EXPORT_DIRECTORY field in a PE file."
@@ -448,7 +512,7 @@
       "cve_id": "CVE-2007-4464",
       "vendor": "ghisler",
       "product": "total_commander",
-      "version": "11.58.1",
+      "version": "11.58",
       "severity": "N/A",
       "cvss_score": 4.3,
       "description": "CRLF injection vulnerability in the Fileinfo 2.0.9 plugin for Total Commander allows user-assisted remote attackers to spoof the information in the Image File Header tab via strings with CRLF sequences in the IMAGE_EXPORT_DIRECTORY array in a PE file, which could complicate forensics investigations."
@@ -1183,49 +1247,112 @@
       "description": "Denial-of-service in the Networking: HTTP component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
     },
     {
-      "cve_id": "CVE-2026-25926",
-      "vendor": "notepad-plus-plus",
-      "product": "notepad++",
-      "version": "8.8.9",
+      "cve_id": "CVE-2026-147089",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.6,
+      "description": "Sandbox escape in the DOM: Workers component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
+      "cve_id": "CVE-2026-147098",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.6,
+      "description": "Sandbox escape due to incorrect boundary conditions in the Graphics: WebGPU component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
+      "cve_id": "CVE-2026-147110",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
       "severity": "HIGH",
-      "cvss_score": 7.3,
-      "description": "Notepad++ is a free and open-source source code editor. An Unsafe Search Path vulnerability (CWE-426) exists in versions prior to 8.9.2 when launching Windows Explorer without an absolute executable path. This may allow execution of a malicious explorer.exe if an attacker can control the process working directory. Under certain conditions, this could lead to arbitrary code execution in the context of the running application. Version 8.9.2 patches the issue."
+      "cvss_score": 8.8,
+      "description": "Incorrect boundary conditions in the JavaScript Engine: JIT component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
     },
     {
-      "cve_id": "CVE-2026-48770",
-      "vendor": "notepad-plus-plus",
-      "product": "notepad++",
-      "version": "8.8.9",
-      "severity": "MEDIUM",
-      "cvss_score": 5.0,
-      "description": "Notepad++ is a free and open-source source code editor. Prior to 8.9.6.1, a local process in the same interactive Windows session can send a malformed WM_COPYDATA message to Notepad++ using the COPYDATA_FULL_CMDLINE path. The handler appears to process COPYDATASTRUCT.lpData as an unbounded NUL-terminated wchar_t* instead of enforcing COPYDATASTRUCT.cbData. This vulnerability is fixed in 8.9.6.1."
-    },
-    {
-      "cve_id": "CVE-2026-48778",
-      "vendor": "notepad-plus-plus",
-      "product": "notepad++",
-      "version": "8.8.9",
+      "cve_id": "CVE-2026-147111",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
       "severity": "HIGH",
-      "cvss_score": 7.8,
-      "description": "Notepad++ is a free and open-source source code editor. Prior to 8.9.6.1, the <GUIConfig name=\"commandLineInterpreter\"> tag in config.xml is read by NppXml::value() (Parameters.cpp:6430) and stored in _nppGUI._commandLineInterpreter without any validation, whitelist, or digital signature check. When the user triggers IDM_FILE_OPEN_CMD (File → Open Containing Folder → cmd), NppCommands.cpp:228 creates a Command object with this value and calls run(), which invokes ShellExecute (RunDlg.cpp:221) with the attacker-controlled string as the executable path. This vulnerability is fixed in 8.9.6.1."
+      "cvss_score": 8.1,
+      "description": "Site isolation issue in the DOM: Navigation component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
     },
     {
-      "cve_id": "CVE-2026-48800",
-      "vendor": "notepad-plus-plus",
-      "product": "notepad++",
-      "version": "8.8.9",
+      "cve_id": "CVE-2026-147115",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
       "severity": "HIGH",
-      "cvss_score": 7.8,
-      "description": "Notepad++ is a free and open-source source code editor. Prior to 8.9.6.1, the <Command> tag text content inside <UserDefinedCommands> in shortcuts.xml is read by NppXml::value(aNode) (Parameters.cpp:3658) in the feedUserCmds() function and stored in UserCommand._cmd without any validation. When the user clicks the corresponding entry in the Run menu, NppCommands.cpp:4264 creates a Command object with string2wstring(ucmd.getCmd()) and calls run(), which invokes ShellExecute (RunDlg.cpp:221) with the attacker-controlled string as the executable path. The injected command appears as a normal menu item in the Run menu, making it a viable persistence mechanism.  This vulnerability is fixed in 8.9.6.1."
+      "cvss_score": 8.8,
+      "description": "Incorrect boundary conditions, invalid pointer in the WebRTC: Networking component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
     },
     {
-      "cve_id": "CVE-2026-52885",
-      "vendor": "notepad-plus-plus",
-      "product": "notepad++",
-      "version": "8.8.9",
+      "cve_id": "CVE-2026-147119",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
       "severity": "HIGH",
       "cvss_score": 7.5,
-      "description": "Notepad++ is a free and open-source source code editor. Prior to 8.9.6.4, NppCommands.cpp checks the HMAC of the on-disk shortcuts.xml at the moment a user command fires (Time-of-Check). However, the command payload is taken from the in-memory _userCommands vector, which is populated at application startup and never re-synchronized with the on-disk file (Time-of-Use). Swapping shortcuts.xml between startup and command execution causes the HMAC check to validate a clean file while a malicious command runs. An attacker with write access to shortcuts.xml places a malicious version on disk before launch, then immediately restores the legitimate file. The HMAC check at execution time validates the restored legitimate file (check passes), while the malicious payload executes from memory. This vulnerability is fixed in 8.9.6.4."
+      "description": "Invalid pointer in the JavaScript Engine component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
+      "cve_id": "CVE-2026-147121",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "description": "Mitigation bypass in the DOM: Web Authentication component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
+      "cve_id": "CVE-2026-147123",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "description": "Mitigation bypass in the DOM: Networking component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
+      "cve_id": "CVE-2026-147124",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "description": "Mitigation bypass in the DOM: Web Authentication component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
+      "cve_id": "CVE-2026-147125",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "HIGH",
+      "cvss_score": 8.8,
+      "description": "Incorrect boundary conditions in the Web Audio component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
+      "cve_id": "CVE-2026-147130",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "description": "Mitigation bypass in the CSS Parsing and Computation component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
+      "cve_id": "CVE-2026-147131",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "description": "Mitigation bypass in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
     },
     {
       "cve_id": "CVE-2026-22007",

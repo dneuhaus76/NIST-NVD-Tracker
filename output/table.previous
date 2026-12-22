@@ -1071,6 +1071,114 @@
     "description": "Denial-of-service in the Networking: HTTP component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
   },
   {
+    "cve_id": "CVE-2026-147089",
+    "vendor": "mozilla",
+    "product": "firefox",
+    "version": "153.8.0",
+    "severity": "CRITICAL",
+    "cvss_score": 9.6,
+    "description": "Sandbox escape in the DOM: Workers component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+  },
+  {
+    "cve_id": "CVE-2026-147098",
+    "vendor": "mozilla",
+    "product": "firefox",
+    "version": "153.8.0",
+    "severity": "CRITICAL",
+    "cvss_score": 9.6,
+    "description": "Sandbox escape due to incorrect boundary conditions in the Graphics: WebGPU component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+  },
+  {
+    "cve_id": "CVE-2026-147110",
+    "vendor": "mozilla",
+    "product": "firefox",
+    "version": "153.8.0",
+    "severity": "HIGH",
+    "cvss_score": 8.8,
+    "description": "Incorrect boundary conditions in the JavaScript Engine: JIT component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+  },
+  {
+    "cve_id": "CVE-2026-147111",
+    "vendor": "mozilla",
+    "product": "firefox",
+    "version": "153.8.0",
+    "severity": "HIGH",
+    "cvss_score": 8.1,
+    "description": "Site isolation issue in the DOM: Navigation component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+  },
+  {
+    "cve_id": "CVE-2026-147115",
+    "vendor": "mozilla",
+    "product": "firefox",
+    "version": "153.8.0",
+    "severity": "HIGH",
+    "cvss_score": 8.8,
+    "description": "Incorrect boundary conditions, invalid pointer in the WebRTC: Networking component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+  },
+  {
+    "cve_id": "CVE-2026-147119",
+    "vendor": "mozilla",
+    "product": "firefox",
+    "version": "153.8.0",
+    "severity": "HIGH",
+    "cvss_score": 7.5,
+    "description": "Invalid pointer in the JavaScript Engine component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+  },
+  {
+    "cve_id": "CVE-2026-147121",
+    "vendor": "mozilla",
+    "product": "firefox",
+    "version": "153.8.0",
+    "severity": "CRITICAL",
+    "cvss_score": 9.8,
+    "description": "Mitigation bypass in the DOM: Web Authentication component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+  },
+  {
+    "cve_id": "CVE-2026-147123",
+    "vendor": "mozilla",
+    "product": "firefox",
+    "version": "153.8.0",
+    "severity": "CRITICAL",
+    "cvss_score": 9.8,
+    "description": "Mitigation bypass in the DOM: Networking component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+  },
+  {
+    "cve_id": "CVE-2026-147124",
+    "vendor": "mozilla",
+    "product": "firefox",
+    "version": "153.8.0",
+    "severity": "CRITICAL",
+    "cvss_score": 9.8,
+    "description": "Mitigation bypass in the DOM: Web Authentication component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+  },
+  {
+    "cve_id": "CVE-2026-147125",
+    "vendor": "mozilla",
+    "product": "firefox",
+    "version": "153.8.0",
+    "severity": "HIGH",
+    "cvss_score": 8.8,
+    "description": "Incorrect boundary conditions in the Web Audio component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+  },
+  {
+    "cve_id": "CVE-2026-147130",
+    "vendor": "mozilla",
+    "product": "firefox",
+    "version": "153.8.0",
+    "severity": "CRITICAL",
+    "cvss_score": 9.8,
+    "description": "Mitigation bypass in the CSS Parsing and Computation component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+  },
+  {
+    "cve_id": "CVE-2026-147131",
+    "vendor": "mozilla",
+    "product": "firefox",
+    "version": "153.8.0",
+    "severity": "CRITICAL",
+    "cvss_score": 9.8,
+    "description": "Mitigation bypass in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+  },
+  {
     "cve_id": "CVE-2026-25926",
     "vendor": "notepad-plus-plus",
     "product": "notepad++",
