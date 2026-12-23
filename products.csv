@@ -11,10 +11,10 @@ keepassxc,keepassxc,2.8.0
 microsoft,sysinternals,2026-10-15
 mozilla,firefox,153.8.0
 notepad-plus-plus,notepad++,8.9.8.1
-oracle,jdk,17.0.18
-oracle,jre,17.0.18
-qpdf_project,qpdf,12.4.2
+oracle,jdk,17.0.21
+oracle,jre,17.0.21
+qpdf_project,qpdf,12.3.2
 pdf24,pdf24_creator,11.35.0
 techsmith,Snagit,26.4.0
-tesseract_project,tesseract,5.5.3
+tesseract_project,tesseract,5.5.2
 videolan,vlc_media_player,3.0.24
