@@ -1,7 +1,7 @@
 vendor,product,version
 7-zip,7-zip,26.03
 adobe,digital_editions,4.5.12
-artifex,ghostscript,10.08.0
+artifex,gpl_ghostscript,10.08.0
 citrix,workspace,26.7.0
 corel,mindmanager,25.0.208.0
 filezilla-project,filezilla_client,3.71.1
