@@ -11,7 +11,7 @@ _arch/
 
 # Render output: html/index.html is deployed to GitHub Pages by run-tracker.yml.
 # It is reproducible via `render.py --at <hash>`; not tracked in git here.
-html/
+# html/
 
 # Runtime artifacts
 *.lock
