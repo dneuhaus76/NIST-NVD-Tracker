@@ -174,6 +174,15 @@
       "description": "A flaw was found in gimp. This buffer overflow vulnerability in the GIF image loading component's `ReadJeffsImage` function allows an attacker to write beyond an allocated buffer by processing a specially crafted GIF file. This can lead to a denial of service or potentially arbitrary code execution."
     },
     {
+      "cve_id": "CVE-2026-66758",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.4",
+      "severity": "HIGH",
+      "cvss_score": 7.8,
+      "description": "A flaw was found in the file-fits plugin in GIMP. When processing a FITS image file, the plugin calculates memory allocation sizes using signed 32-bit integers for width and height. If a crafted file sets both values to large values, their product exceeds 2^31 and overflows, resulting in an undersized heap-based buffer allocation. This integer overflow issue results in a heap-based buffer overflow when cfitsio subsequently writes a full row of pixels in the buffer, causing memory corruption, potentially leading to arbitrary code execution or a denial of service."
+    },
+    {
       "cve_id": "CVE-2026-66759",
       "vendor": "gimp",
       "product": "gimp",
@@ -282,24 +291,6 @@
       "description": "A flaw was found in the file-psd plugin in GIMP. When processing a specially crafted PSD image file, the plugin does not properly validate the channel-count parameter. This incorrect validation leads to improper memory bounds checking, resulting in both a heap out-of-bounds read and a stack out-of-bounds access. This issue can result in an application crash, leading to a denial of service or a limited information disclosure of memory contents."
     },
     {
-      "cve_id": "CVE-2026-90949",
-      "vendor": "gimp",
-      "product": "gimp",
-      "version": "3.2.4",
-      "severity": "HIGH",
-      "cvss_score": 7.8,
-      "description": "A flaw was found in GIMP's PSP (Paint Shop Pro) file loader. When processing a compressed selection channel, a heap-based buffer overflow can occur due to a mismatch between the allocated buffer size and the amount of data decompressed. A remote attacker could exploit this vulnerability by crafting a malicious PSP file. Opening this file in GIMP could lead to a crash or arbitrary code execution."
-    },
-    {
-      "cve_id": "CVE-2026-66758",
-      "vendor": "gimp",
-      "product": "gimp",
-      "version": "3.2.4",
-      "severity": "HIGH",
-      "cvss_score": 7.8,
-      "description": "A flaw was found in the file-fits plugin in GIMP. When processing a FITS image file, the plugin calculates memory allocation sizes using signed 32-bit integers for width and height. If a crafted file sets both values to large values, their product exceeds 2^31 and overflows, resulting in an undersized heap-based buffer allocation. This integer overflow issue results in a heap-based buffer overflow when cfitsio subsequently writes a full row of pixels in the buffer, causing memory corruption, potentially leading to arbitrary code execution or a denial of service."
-    },
-    {
       "cve_id": "CVE-2026-90948",
       "vendor": "gimp",
       "product": "gimp",
@@ -307,6 +298,15 @@
       "severity": "HIGH",
       "cvss_score": 7.8,
       "description": "A flaw was found in GIMP's ICO file loader. When processing an ICO file containing an embedded PNG image, an integer overflow can occur during the calculation of the required buffer size. This leads to an undersized buffer being allocated, causing a heap-based buffer overflow when the decoded pixel data is written. A remote attacker could exploit this by crafting a malicious ICO file, which, when opened, could lead to arbitrary code execution or a crash."
+    },
+    {
+      "cve_id": "CVE-2026-90949",
+      "vendor": "gimp",
+      "product": "gimp",
+      "version": "3.2.4",
+      "severity": "HIGH",
+      "cvss_score": 7.8,
+      "description": "A flaw was found in GIMP's PSP (Paint Shop Pro) file loader. When processing a compressed selection channel, a heap-based buffer overflow can occur due to a mismatch between the allocated buffer size and the amount of data decompressed. A remote attacker could exploit this vulnerability by crafting a malicious PSP file. Opening this file in GIMP could lead to a crash or arbitrary code execution."
     },
     {
       "cve_id": "CVE-2026-90947",
@@ -1002,6 +1002,15 @@
       "description": "Mitigation bypass in the File Handling component. This vulnerability was fixed in Firefox 157.0.1 and Thunderbird 158."
     },
     {
+      "cve_id": "CVE-2026-147089",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.6,
+      "description": "Sandbox escape in the DOM: Workers component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
       "cve_id": "CVE-2026-147095",
       "vendor": "mozilla",
       "product": "firefox",
@@ -1009,6 +1018,15 @@
       "severity": "HIGH",
       "cvss_score": 8.8,
       "description": "Privilege escalation due to use-after-free in the Machine Learning: On Device component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
+      "cve_id": "CVE-2026-147098",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "CRITICAL",
+      "cvss_score": 9.6,
+      "description": "Sandbox escape due to incorrect boundary conditions in the Graphics: WebGPU component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
     },
     {
       "cve_id": "CVE-2026-147102",
@@ -1036,51 +1054,6 @@
       "severity": "MEDIUM",
       "cvss_score": 6.5,
       "description": "Information disclosure in the Crash Reporting component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
-    },
-    {
-      "cve_id": "CVE-2026-147126",
-      "vendor": "mozilla",
-      "product": "firefox",
-      "version": "153.8.0",
-      "severity": "MEDIUM",
-      "cvss_score": 4.2,
-      "description": "Race condition in the Networking: Cache component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
-    },
-    {
-      "cve_id": "CVE-2026-147127",
-      "vendor": "mozilla",
-      "product": "firefox",
-      "version": "153.8.0",
-      "severity": "MEDIUM",
-      "cvss_score": 4.2,
-      "description": "Race condition in the Networking: Cache component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
-    },
-    {
-      "cve_id": "CVE-2026-147138",
-      "vendor": "mozilla",
-      "product": "firefox",
-      "version": "153.8.0",
-      "severity": "MEDIUM",
-      "cvss_score": 6.5,
-      "description": "Denial-of-service in the Networking: HTTP component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
-    },
-    {
-      "cve_id": "CVE-2026-147089",
-      "vendor": "mozilla",
-      "product": "firefox",
-      "version": "153.8.0",
-      "severity": "CRITICAL",
-      "cvss_score": 9.6,
-      "description": "Sandbox escape in the DOM: Workers component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
-    },
-    {
-      "cve_id": "CVE-2026-147098",
-      "vendor": "mozilla",
-      "product": "firefox",
-      "version": "153.8.0",
-      "severity": "CRITICAL",
-      "cvss_score": 9.6,
-      "description": "Sandbox escape due to incorrect boundary conditions in the Graphics: WebGPU component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
     },
     {
       "cve_id": "CVE-2026-147110",
@@ -1155,6 +1128,24 @@
       "description": "Incorrect boundary conditions in the Web Audio component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
     },
     {
+      "cve_id": "CVE-2026-147126",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 4.2,
+      "description": "Race condition in the Networking: Cache component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
+      "cve_id": "CVE-2026-147127",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 4.2,
+      "description": "Race condition in the Networking: Cache component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
       "cve_id": "CVE-2026-147130",
       "vendor": "mozilla",
       "product": "firefox",
@@ -1171,6 +1162,15 @@
       "severity": "CRITICAL",
       "cvss_score": 9.8,
       "description": "Mitigation bypass in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
+    },
+    {
+      "cve_id": "CVE-2026-147138",
+      "vendor": "mozilla",
+      "product": "firefox",
+      "version": "153.8.0",
+      "severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "description": "Denial-of-service in the Networking: HTTP component. This vulnerability was fixed in Firefox 162 and Thunderbird 162."
     },
     {
       "cve_id": "CVE-2026-91403",
